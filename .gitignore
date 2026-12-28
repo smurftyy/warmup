@@ -1,0 +1,17 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+.venv/
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
