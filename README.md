@@ -30,7 +30,7 @@ Every item in [Required features](#required-features) must work **on the live UR
 | Document | Purpose |
 | --- | --- |
 | [Warm-up exercise brief: To-Do List Web App](https://docs.google.com/document/d/1K1d0M4CAGJPE7cC6kz0zIwJjwKbTID6myBD7BNDvBkI/edit) | Official ATF brief. Source of every requirement, stretch goal and deliverable in this README and in the issues. |
-| ATF build challenge page | Challenge portal where the live URL and repository are submitted. _Link to be added._ |
+| [ATF build challenge](https://build.atfchallenge.org) | Challenge portal where the live URL and repository are submitted. |
 | [Product requirements document](docs/PRD.md) | Team PRD, to be completed. Once filled in, the issues are updated from it and the selected stretch goals are recorded. |
 
 If this README and the brief disagree, the brief takes precedence.
