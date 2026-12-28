@@ -1,4 +1,4 @@
-# To-Do List Warm-Up
+# Warm-Up
 
 Team warm-up project for the ATF AI Challenge (Stage 4: Team warmup). The goal is to build and deploy a to-do list web app with user accounts, from an empty repository to a live public HTTPS URL that works for real users.
 
