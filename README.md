@@ -9,20 +9,31 @@ The product is deliberately simple. It is judged on how well it is built, secure
 ## Contents
 
 1. [Scope](#scope)
-2. [Required features](#required-features)
-3. [Technical requirements](#technical-requirements)
-4. [Stretch goals](#stretch-goals)
-5. [Submission deliverables](#submission-deliverables)
-6. [How we work](#how-we-work)
-7. [Branching model](#branching-model)
-8. [Labels](#labels)
-9. [Project details (to be completed before submission)](#project-details-to-be-completed-before-submission)
+2. [References](#references)
+3. [Required features](#required-features)
+4. [Technical requirements](#technical-requirements)
+5. [Stretch goals](#stretch-goals)
+6. [Submission deliverables](#submission-deliverables)
+7. [How we work](#how-we-work)
+8. [Branching model](#branching-model)
+9. [Labels](#labels)
+10. [Project details (to be completed before submission)](#project-details-to-be-completed-before-submission)
 
 ## Scope
 
 Signed-up users manage their own to-do lists. Each list holds items that can be added, edited, marked done or not done, and deleted. All data is stored on the server and is private to the user who created it.
 
 Every item in [Required features](#required-features) must work **on the live URL**. A feature that exists in code but does not work on the deployed app counts as missing.
+
+## References
+
+| Document | Purpose |
+| --- | --- |
+| [Warm-up exercise brief: To-Do List Web App](https://docs.google.com/document/d/1K1d0M4CAGJPE7cC6kz0zIwJjwKbTID6myBD7BNDvBkI/edit) | Official ATF brief. Source of every requirement, stretch goal and deliverable in this README and in the issues. |
+| ATF build challenge page | Challenge portal where the live URL and repository are submitted. _Link to be added._ |
+| [Product requirements document](docs/PRD.md) | Team PRD, to be completed. Once filled in, the issues are updated from it and the selected stretch goals are recorded. |
+
+If this README and the brief disagree, the brief takes precedence.
 
 ## Required features
 
@@ -69,7 +80,7 @@ All work is tracked as GitHub issues. Each required feature below is covered by 
 
 ## Stretch goals
 
-Stretch goals are attempted only after every required feature works on the live URL. The project manager will select which ones to build; each selected goal will be opened as a new issue labelled `stretch goal`. Status of all items below: **to be decided**.
+Stretch goals are attempted only after every required feature works on the live URL. The selection is recorded in the [PRD](docs/PRD.md); each selected goal will then be opened as a new issue labelled `stretch goal`. Status of all items below: **to be decided**.
 
 - Due dates on items, with overdue items highlighted
 - Reorder items by drag and drop
