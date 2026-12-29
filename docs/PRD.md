@@ -9,7 +9,7 @@ We are building a to-do list web app with user accounts and shipping it to a pub
 A first-time user can sign up, make a list and tick off an item on a phone or desktop, without instructions.
 
 - **Core:** accounts, lists, items and private server-side data. All of it is required by the [challenge brief](https://docs.google.com/document/d/1K1d0M4CAGJPE7cC6kz0zIwJjwKbTID6myBD7BNDvBkI/edit).
-- **Extras we agreed:** automated tests on every push, dark mode, filters with clear completed, due dates, drag-and-drop reordering, password reset or Google/GitHub sign-in, and list sharing.
+- **Extras we agreed:** automated tests on every push, dark mode, filters with clear completed, due dates, drag-and-drop reordering, Google sign-in and password reset, and list sharing.
 - **Out of scope:** the brief's optional accessibility goal, which we did not pick.
 
 The brief says extras come only after the core works, so no extra starts until every core requirement passes on the live URL. The one exception is CI (CI-1), which starts in Milestone 1 because it protects the core work.
@@ -63,12 +63,12 @@ The brief names these features but not their details, so we wrote the acceptance
 - Reordering is available only in the All view, because the other views hide some items.
 - New items go to the bottom of the list.
 
-### AUTH-6: Password reset or social sign-in
+### AUTH-6: Google sign-in and password reset
 
-We build one of these first; the choice is in Open questions.
+We build both: Google sign-in first ([#24]), then password reset by email ([#25]).
 
 - **Password reset by email:** the user gets a single-use link that expires. The page shows the same message whether or not the account exists.
-- **Google or GitHub sign-in:** the user signs in without a password. If the email already has an account, the app does not create a duplicate.
+- **Google sign-in:** the user signs in without a password. If the email already has an account, the app does not create a duplicate.
 
 ### UI-1: Dark mode
 
@@ -325,7 +325,7 @@ A submission without a live URL is not judged.
 ## Open questions
 
 - [ ] Where will we host the Svelte frontend, FastAPI backend and PostgreSQL database?
-- [ ] For AUTH-6, do we build password reset or social sign-in first?
+- [x] For AUTH-6, do we build password reset or social sign-in first? Both: Google sign-in first, then password reset.
 
 [#1]: https://github.com/smurftyy/warmup/issues/1
 [#2]: https://github.com/smurftyy/warmup/issues/2
