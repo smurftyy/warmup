@@ -257,10 +257,10 @@ This is a proposed plan. The core must be live by midday on December 31, or the 
 
 | When | Issues | Finished when |
 |------|--------|---------------|
-| Tue Dec 29, evening | [#1], [#2], [#16], [#11] | Skeleton is live at a public URL and API endpoints are agreed |
+| Tue Dec 29, evening | [#1], [#2], [#17], [#11] | Skeleton is live at a public URL and API endpoints are agreed |
 | Wed Dec 30 | [#3], [#4], [#5], [#10], [#6], [#7], [#8], [#9] | Accounts, lists and items work on the live URL |
-| Thu Dec 31, morning | [#12], [#17], [#13], [#14] | Core passes on phone and desktop; README and test account are ready |
-| Thu Dec 31, afternoon | [#18], [#19], [#20], [#21], [#22], [#23], [#24], [#25], in that order | Each extra is live and tested before the next one starts |
+| Thu Dec 31, morning | [#12], [#18], [#13], [#14] | Core passes on phone and desktop; README and test account are ready |
+| Thu Dec 31, afternoon | [#19], [#20], [#21], [#22], [#23], [#24], [#25], [#26], in that order | Each extra is live and tested before the next one starts |
 | Thu Dec 31, early evening | [#15] | Changes stop, final check passes and we submit |
 
 Seven extras are unlikely to fit in one afternoon, so treat this order as the cut list and drop from the end. CI, dark mode and filters come first because they carry the least risk. List sharing comes last.
@@ -271,14 +271,14 @@ Seven extras are unlikely to fit in one afternoon, so treat this order as the cu
 |-------|--------|------------|
 | [#1] Set up the FastAPI backend skeleton and an example environment file | TECH-3, TECH-5 | None |
 | [#2] Set up the Svelte frontend skeleton | TECH-4, TECH-5 | None |
-| [#16] Create the PostgreSQL tables and migrations for users, sessions, lists, items (with due date and position) and list shares | DATA-1 | [#1] |
+| [#17] Create the PostgreSQL tables and migrations for users, sessions, lists, items (with due date and position) and list shares | DATA-1 | [#1] |
 | [#11] Deploy the frontend, API and database, with the app at a public HTTPS URL | TECH-1 | [#1], [#2] |
 
 ### Milestone 2: Core app
 
 | Issue | Covers | Depends on |
 |-------|--------|------------|
-| [#3] Build sign-up, login, logout, password hashing, sessions and login limits | AUTH-1 to AUTH-3, AUTH-5, TECH-2 | [#16] |
+| [#3] Build sign-up, login, logout, password hashing, sessions and login limits | AUTH-1 to AUTH-3, AUTH-5, TECH-2 | [#17] |
 | [#4] Build the sign-up and login pages with form errors | AUTH-1, AUTH-2, AUTH-5 | [#2], [#3] |
 | [#5] Add login redirects and session restore | AUTH-3, AUTH-4 | [#3], [#4] |
 | [#10] Add the shared server-side access check | LIST-3, DATA-2 | [#3] |
@@ -287,20 +287,20 @@ Seven extras are unlikely to fit in one afternoon, so treat this order as the cu
 | [#8] Build the item endpoints | ITEM-1, ITEM-2 | [#6] |
 | [#9] Build the list screen with items, done state and open count | ITEM-1 to ITEM-3 | [#7], [#8] |
 | [#12] Make every screen responsive | TECH-4 | [#7], [#9] |
-| [#17] Test the full core on the live URL with two accounts | All core IDs | [#11], [#12] |
+| [#18] Test the full core on the live URL with two accounts | All core IDs | [#11], [#12] |
 
 ### Milestone 3: Extras
 
 | Issue | Covers | Depends on |
 |-------|--------|------------|
-| [#18] Run tests on every push with GitHub Actions | CI-1 | [#17] |
-| [#19] Add dark mode | UI-1 | [#17] |
-| [#20] Add All, Open and Done filters and clear completed | FILTER-1 | [#17] |
-| [#21] Add due dates and overdue highlighting | DUE-1 | [#17] |
-| [#22] Add drag-and-drop reordering | ORDER-1 | [#17] |
-| [#23] Add Google sign-in | AUTH-6 | [#17] |
-| [#24] Add password reset by email | AUTH-6 | [#17] |
-| [#25] Share a list and remove access | SHARE-1 | [#18] |
+| [#19] Run tests on every push with GitHub Actions | CI-1 | [#18] |
+| [#20] Add dark mode | UI-1 | [#18] |
+| [#21] Add All, Open and Done filters and clear completed | FILTER-1 | [#18] |
+| [#22] Add due dates and overdue highlighting | DUE-1 | [#18] |
+| [#23] Add drag-and-drop reordering | ORDER-1 | [#18] |
+| [#24] Add Google sign-in | AUTH-6 | [#18] |
+| [#25] Add password reset by email | AUTH-6 | [#18] |
+| [#26] Share a list and remove access | SHARE-1 | [#19] |
 
 Milestone 3 is listed in build order. If time runs short, cut from the bottom of Milestone 3 and never from Milestone 2.
 
@@ -308,8 +308,8 @@ Milestone 3 is listed in build order. If time runs short, cut from the bottom of
 
 | Issue | Covers | Depends on |
 |-------|--------|------------|
-| [#13] Write the README | TECH-5 | [#17] |
-| [#14] Create the judges' test account and sample data | Submission | [#17] |
+| [#13] Write the README | TECH-5 | [#18] |
+| [#14] Create the judges' test account and sample data | Submission | [#18] |
 | [#15] Do a final check on the live URL and submit | Submission | [#13], [#14] and every extra we keep |
 
 ## Submission checklist
@@ -327,28 +327,28 @@ A submission without a live URL is not judged.
 - [ ] Where will we host the Svelte frontend, FastAPI backend and PostgreSQL database?
 - [ ] For AUTH-6, do we build password reset or social sign-in first?
 
-[#1]: https://github.com/smurftyy/to-do-list-warm-up/issues/1
-[#2]: https://github.com/smurftyy/to-do-list-warm-up/issues/2
-[#3]: https://github.com/smurftyy/to-do-list-warm-up/issues/3
-[#4]: https://github.com/smurftyy/to-do-list-warm-up/issues/4
-[#5]: https://github.com/smurftyy/to-do-list-warm-up/issues/5
-[#6]: https://github.com/smurftyy/to-do-list-warm-up/issues/6
-[#7]: https://github.com/smurftyy/to-do-list-warm-up/issues/7
-[#8]: https://github.com/smurftyy/to-do-list-warm-up/issues/8
-[#9]: https://github.com/smurftyy/to-do-list-warm-up/issues/9
-[#10]: https://github.com/smurftyy/to-do-list-warm-up/issues/10
-[#11]: https://github.com/smurftyy/to-do-list-warm-up/issues/11
-[#12]: https://github.com/smurftyy/to-do-list-warm-up/issues/12
-[#13]: https://github.com/smurftyy/to-do-list-warm-up/issues/13
-[#14]: https://github.com/smurftyy/to-do-list-warm-up/issues/14
-[#15]: https://github.com/smurftyy/to-do-list-warm-up/issues/15
-[#16]: https://github.com/smurftyy/to-do-list-warm-up/issues/16
-[#17]: https://github.com/smurftyy/to-do-list-warm-up/issues/17
-[#18]: https://github.com/smurftyy/to-do-list-warm-up/issues/18
-[#19]: https://github.com/smurftyy/to-do-list-warm-up/issues/19
-[#20]: https://github.com/smurftyy/to-do-list-warm-up/issues/20
-[#21]: https://github.com/smurftyy/to-do-list-warm-up/issues/21
-[#22]: https://github.com/smurftyy/to-do-list-warm-up/issues/22
-[#23]: https://github.com/smurftyy/to-do-list-warm-up/issues/23
-[#24]: https://github.com/smurftyy/to-do-list-warm-up/issues/24
-[#25]: https://github.com/smurftyy/to-do-list-warm-up/issues/25
+[#1]: https://github.com/smurftyy/warmup/issues/1
+[#2]: https://github.com/smurftyy/warmup/issues/2
+[#3]: https://github.com/smurftyy/warmup/issues/3
+[#4]: https://github.com/smurftyy/warmup/issues/4
+[#5]: https://github.com/smurftyy/warmup/issues/5
+[#6]: https://github.com/smurftyy/warmup/issues/6
+[#7]: https://github.com/smurftyy/warmup/issues/7
+[#8]: https://github.com/smurftyy/warmup/issues/8
+[#9]: https://github.com/smurftyy/warmup/issues/9
+[#10]: https://github.com/smurftyy/warmup/issues/10
+[#11]: https://github.com/smurftyy/warmup/issues/11
+[#12]: https://github.com/smurftyy/warmup/issues/12
+[#13]: https://github.com/smurftyy/warmup/issues/13
+[#14]: https://github.com/smurftyy/warmup/issues/14
+[#15]: https://github.com/smurftyy/warmup/issues/15
+[#17]: https://github.com/smurftyy/warmup/issues/17
+[#18]: https://github.com/smurftyy/warmup/issues/18
+[#19]: https://github.com/smurftyy/warmup/issues/19
+[#20]: https://github.com/smurftyy/warmup/issues/20
+[#21]: https://github.com/smurftyy/warmup/issues/21
+[#22]: https://github.com/smurftyy/warmup/issues/22
+[#23]: https://github.com/smurftyy/warmup/issues/23
+[#24]: https://github.com/smurftyy/warmup/issues/24
+[#25]: https://github.com/smurftyy/warmup/issues/25
+[#26]: https://github.com/smurftyy/warmup/issues/26

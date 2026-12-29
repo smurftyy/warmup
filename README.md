@@ -84,18 +84,18 @@ All work is tracked as GitHub issues. Each required feature below is covered by 
 
 The brief lists these as optional. The team's selection is recorded in the [PRD](docs/PRD.md#extra-features), and each selected goal has its own issue labelled `stretch goal`. Issues also labelled `must-have` are treated as required by the team.
 
-Extras start only after every core requirement passes on the live URL ([#17](../../issues/17)). The order below is the PRD's build order and cut list: if time runs short, drop from the bottom.
+Extras start only after every core requirement passes on the live URL ([#18](../../issues/18)). The order below is the PRD's build order and cut list: if time runs short, drop from the bottom.
 
 | PRD ID | Feature | Issue | Status |
 | --- | --- | --- | --- |
-| CI-1 | Automated tests on every push and pull request (GitHub Actions) | [#18](../../issues/18) | Selected, must-have |
-| UI-1 | Dark mode | [#19](../../issues/19) | Selected |
-| FILTER-1 | All, Open and Done filters, with "clear completed" | [#20](../../issues/20) | Selected |
-| DUE-1 | Due dates, with overdue items highlighted | [#21](../../issues/21) | Selected |
-| ORDER-1 | Drag-and-drop reordering | [#22](../../issues/22) | Selected |
-| AUTH-6 | Google sign-in | [#23](../../issues/23) | Selected, must-have |
-| AUTH-6 | Password reset by email | [#24](../../issues/24) | Selected |
-| SHARE-1 | Share a list with another user | [#25](../../issues/25) | Selected, lowest priority |
+| CI-1 | Automated tests on every push and pull request (GitHub Actions) | [#19](../../issues/19) | Selected, must-have |
+| UI-1 | Dark mode | [#20](../../issues/20) | Selected |
+| FILTER-1 | All, Open and Done filters, with "clear completed" | [#21](../../issues/21) | Selected |
+| DUE-1 | Due dates, with overdue items highlighted | [#22](../../issues/22) | Selected |
+| ORDER-1 | Drag-and-drop reordering | [#23](../../issues/23) | Selected |
+| AUTH-6 | Google sign-in | [#24](../../issues/24) | Selected, must-have |
+| AUTH-6 | Password reset by email | [#25](../../issues/25) | Selected |
+| SHARE-1 | Share a list with another user | [#26](../../issues/26) | Selected, lowest priority |
 | — | Accessibility: full keyboard use and screen-reader labels | — | Not selected |
 
 ## Submission deliverables
