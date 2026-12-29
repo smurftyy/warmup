@@ -155,6 +155,8 @@ This section is the submission README required by the brief. Parts that depend o
 
 ### What was built
 
+_Pending: this describes the product as planned in the PRD. Confirm it against the live app before submission._
+
 A to-do list web app with user accounts. A user signs up with an email and password, creates named lists, adds items, ticks them off and sees how many items are still open. All data is stored on the server and is private to its owner, so the same account shows the same lists on any device.
 
 Extras selected in the PRD, in build order: automated tests on every push (CI-1), dark mode (UI-1), All, Open and Done filters with clear completed (FILTER-1), due dates with overdue highlighting (DUE-1), drag-and-drop reordering (ORDER-1), Google sign-in and password reset (AUTH-6), and list sharing (SHARE-1). Update this paragraph at submission to list only the extras that shipped.
@@ -190,7 +192,7 @@ Exact versions are pinned in the backend and frontend project files when [#1](..
 
 #### Environment variables
 
-Copy `.env.example` to `.env` and fill in the values. Never commit `.env`. The variables below are what the PRD requires; the final names are set in `.env.example` by [#1](../../issues/1).
+_Pending: `.env.example` is created by [#1](../../issues/1)._ Once it exists, copy it to `.env` and fill in the values. Never commit `.env`. The variables below are what the PRD requires; the final names are set in `.env.example`.
 
 | Purpose | Needed by |
 | --- | --- |
