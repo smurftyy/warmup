@@ -19,7 +19,7 @@ The product is deliberately simple. It is judged on how well it is built, secure
 7. [How we work](#how-we-work)
 8. [Branching model](#branching-model)
 9. [Labels](#labels)
-10. [Project details (to be completed before submission)](#project-details-to-be-completed-before-submission)
+10. [Project details](#project-details)
 
 ## Scope
 
@@ -39,46 +39,35 @@ If the PRD or this README disagrees with the brief on a requirement, the brief t
 
 ## Required features
 
-All work is tracked as GitHub issues. Each required feature below is covered by at least one issue labelled `required`.
+All core requirements come from the brief and carry the PRD's IDs, which are used in issue and pull request titles. Every row must work on the live URL. Full acceptance criteria are in [PRD: Core requirements](docs/PRD.md#core-requirements).
 
-### Authentication
-
-1. A new user can sign up with an email (or username) and password.
-2. A registered user can log in and log out.
-3. The session persists across page refreshes until the user logs out or it expires.
-4. Signed-out visitors cannot see or reach any list data; they are redirected to the login page.
-5. Login and sign-up show clear errors for wrong credentials, duplicate accounts and empty fields.
-
-### Lists
-
-1. A logged-in user can create a new list with a name.
-2. The user can rename a list.
-3. The user can delete a list, with a confirmation step.
-4. The user sees all of their own lists, and only their own.
-
-### Items
-
-1. The user can add an item to a list.
-2. The user can edit an item's text.
-3. The user can mark an item as done, and mark it as not done again.
-4. Done items are visibly different from open items (for example, struck through or moved to the bottom).
-5. The user can delete an item.
-6. Each list shows how many items are open.
-
-### Data
-
-1. All lists and items are stored on the server, not only in the browser.
-2. A user who logs in from a different browser or device sees the same lists and items.
-3. One user can never read or change another user's data, including by editing URLs or API requests.
+| PRD ID | Requirement | Done when | Issues |
+| --- | --- | --- | --- |
+| AUTH-1 | Sign up | A new user can register with an email and a password | [#3](../../issues/3), [#4](../../issues/4) |
+| AUTH-2 | Log in and log out | Login opens the user's lists; logout ends the session | [#3](../../issues/3), [#4](../../issues/4) |
+| AUTH-3 | Persistent session | Refreshing the page keeps the user logged in | [#3](../../issues/3), [#5](../../issues/5) |
+| AUTH-4 | Protected pages | A signed-out visitor is redirected to login | [#5](../../issues/5) |
+| AUTH-5 | Clear errors | Bad credentials, duplicate accounts and empty fields each show a clear message | [#3](../../issues/3), [#4](../../issues/4) |
+| LIST-1 | Create and rename lists | The change is still there after a refresh | [#6](../../issues/6), [#7](../../issues/7) |
+| LIST-2 | Delete a list | The app asks for confirmation first | [#6](../../issues/6), [#7](../../issues/7) |
+| LIST-3 | Private lists | Users see only their own lists (SHARE-1 adds lists shared with them) | [#6](../../issues/6), [#10](../../issues/10) |
+| ITEM-1 | Add, edit and delete items | Each change is still there after a refresh | [#8](../../issues/8), [#9](../../issues/9) |
+| ITEM-2 | Mark done or not done | It works both ways, and done items look different | [#8](../../issues/8), [#9](../../issues/9) |
+| ITEM-3 | Open-item count | Each list shows how many items are not done | [#6](../../issues/6), [#9](../../issues/9) |
+| DATA-1 | Server-side storage | The same account shows the same data in another browser or device | [#17](../../issues/17), [#11](../../issues/11) |
+| DATA-2 | Data isolation | Changing an ID in a URL or API call never exposes or alters another user's data | [#10](../../issues/10) |
 
 ## Technical requirements
 
-- **Hosting:** a public HTTPS URL that judges can open without installing anything, kept up through the judging period. Any platform is allowed (for example Vercel, Netlify, Render, Railway, Fly.io or a cloud VM).
-- **Stack:** the brief allows any language, framework and database. The team uses Svelte, FastAPI and PostgreSQL, with login built in FastAPI (see [PRD: Tech stack](docs/PRD.md#tech-stack)).
-- **Security:** passwords are never stored in plain text; secrets and API keys are never committed to the repository; all traffic is over HTTPS.
-- **Responsive:** usable on a phone screen and a desktop browser.
-- **Usability:** a first-time user can sign up, create a list and tick off an item without instructions.
-- **Reproducible:** another developer can run the app locally by following this README.
+| PRD ID | Requirement | Issues |
+| --- | --- | --- |
+| TECH-1 | The app runs at a public HTTPS URL with nothing to install, and stays up through judging | [#11](../../issues/11) |
+| TECH-2 | Passwords are hashed (Argon2id), never stored as plain text | [#3](../../issues/3) |
+| TECH-3 | Secrets stay out of the repository, including its commit history | [#1](../../issues/1), [#11](../../issues/11) |
+| TECH-4 | Every screen works on phone and desktop | [#2](../../issues/2), [#12](../../issues/12) |
+| TECH-5 | Someone new can run the app locally by following this README | [#1](../../issues/1), [#2](../../issues/2) |
+
+The brief also requires that a first-time user can sign up, create a list and tick off an item without instructions. The stack is Svelte, FastAPI and PostgreSQL, with login built in FastAPI (see [PRD: Tech stack](docs/PRD.md#tech-stack)).
 
 ## Stretch goals
 
@@ -102,10 +91,12 @@ Extras start only after every core requirement passes on the live URL ([#18](../
 
 The project manager submits all four items before the deadline. A submission without a live URL is not judged.
 
-- [ ] Live URL of the deployed app
+- [ ] Live URL of the deployed app ([#11](../../issues/11))
 - [ ] Repository link (this repository, public)
-- [ ] README covering what was built, the stack and hosting used, how to run it locally, and any known issues
-- [ ] Test account (email and password) with at least one list containing a mix of done and open items
+- [ ] README covering what was built, the stack and hosting used, how to run it locally, and any known issues (see [Project details](#project-details))
+- [ ] Test account (email and password) with at least one list containing a mix of done and open items ([#14](../../issues/14))
+
+The final check and submission are tracked in [#15](../../issues/15).
 
 Optional: a demo video of no more than three minutes walking through the app.
 
@@ -158,35 +149,71 @@ Rules:
 | `must-have` | Optional in the brief, but treated as required by the team |
 | `area: setup`, `area: auth`, `area: lists`, `area: items`, `area: security` | Part of the app the issue touches |
 
-## Project details (to be completed before submission)
+## Project details
 
-These sections are filled in as the work is done (see the documentation issue). They form the submission README required by the brief.
+This section is the submission README required by the brief. Parts that depend on code or hosting that do not exist yet are marked _pending_ and are filled in as the linked issues are merged.
 
 ### What was built
 
-_To be completed._
+A to-do list web app with user accounts. A user signs up with an email and password, creates named lists, adds items, ticks them off and sees how many items are still open. All data is stored on the server and is private to its owner, so the same account shows the same lists on any device.
+
+Extras selected in the PRD, in build order: automated tests on every push (CI-1), dark mode (UI-1), All, Open and Done filters with clear completed (FILTER-1), due dates with overdue highlighting (DUE-1), drag-and-drop reordering (ORDER-1), Google sign-in and password reset (AUTH-6), and list sharing (SHARE-1). Update this paragraph at submission to list only the extras that shipped.
 
 ### Stack
 
-- **Frontend:** Svelte
-- **Backend:** FastAPI (Python)
-- **Database:** PostgreSQL
-- **Authentication:** built in FastAPI: Argon2id password hashing and server-side sessions in an HttpOnly, Secure cookie
+| Layer | Technology | Responsible for |
+| --- | --- | --- |
+| Frontend | Svelte | Screens, form errors, responsive layout, filters, drag and drop, dark mode |
+| Backend | FastAPI (Python) | Login, sessions, access checks, list and item endpoints |
+| Database | PostgreSQL | Users, sessions, lists, items and list shares |
 
-Details are in [PRD: Tech stack](docs/PRD.md#tech-stack).
+- The browser talks only to the API, and only the API talks to the database.
+- Login is built in FastAPI without a managed auth service: Argon2id password hashing, and server-side sessions stored in PostgreSQL with only a hash of the session token. The token is kept in an HttpOnly, Secure, SameSite=Lax cookie.
+- The API contract is in [PRD: API endpoints](docs/PRD.md#api-endpoints). When the backend runs, FastAPI serves interactive API docs at `/docs`.
+- The schema is in [PRD: Database tables](docs/PRD.md#database-tables).
 
 ### Hosting
 
-_To be completed: platform and live URL. The host is still an open question in the PRD._
+_Pending: the host is an open question in the [PRD](docs/PRD.md#open-questions); the deployment is tracked in [#11](../../issues/11)._ Production is deployed from `master`. The frontend and API should be served from the same site so the SameSite=Lax session cookie works; if they are not, the cookie and CORS settings used must be documented here.
+
+- **Live URL:** _pending_
 
 ### Running locally
 
-_To be completed: prerequisites, installation, environment variables (see `.env.example`), database setup and start commands._
+#### Prerequisites
+
+- Python and pip (backend)
+- Node.js and npm (frontend)
+- PostgreSQL (local install or a container)
+
+Exact versions are pinned in the backend and frontend project files when [#1](../../issues/1) and [#2](../../issues/2) are merged.
+
+#### Environment variables
+
+Copy `.env.example` to `.env` and fill in the values. Never commit `.env`. The variables below are what the PRD requires; the final names are set in `.env.example` by [#1](../../issues/1).
+
+| Purpose | Needed by |
+| --- | --- |
+| PostgreSQL connection string | Backend ([#1](../../issues/1), [#17](../../issues/17)) |
+| Session lifetime and cookie settings | Login ([#3](../../issues/3)) |
+| Allowed frontend origin, for rejecting cross-origin state-changing requests | Login ([#3](../../issues/3)) |
+| API base URL used by the frontend | Frontend ([#2](../../issues/2)) |
+| Google OAuth client ID and secret | Google sign-in ([#24](../../issues/24)) |
+| Transactional email service key and sender address | Password reset ([#25](../../issues/25)) |
+
+#### Steps
+
+_Pending: added by [#1](../../issues/1) (backend), [#2](../../issues/2) (frontend) and [#17](../../issues/17) (migrations)._ The steps will cover:
+
+1. Create the database and run the migrations.
+2. Install the backend dependencies and start the API.
+3. Install the frontend dependencies and start the app.
+4. Run the backend and frontend tests (the same checks CI runs, [#19](../../issues/19)).
 
 ### Test account
 
-_To be completed: email and password of the seeded judging account._
+_Pending: created on the live app in [#14](../../issues/14). The password is shared with the judges through the submission form, not in this repository._
 
 ### Known issues
 
-_To be completed._
+None recorded yet. Add any feature that does not work, or works with limits, before submission.
