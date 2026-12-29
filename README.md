@@ -84,11 +84,11 @@ All work is tracked as GitHub issues. Each required feature below is covered by 
 
 The brief lists these as optional. The team's selection is recorded in the [PRD](docs/PRD.md#extra-features), and each selected goal has its own issue labelled `stretch goal`. Issues also labelled `must-have` are treated as required by the team.
 
-Extras start only after every core requirement passes on the live URL ([#18](../../issues/18)). The order below is the PRD's build order and cut list: if time runs short, drop from the bottom.
+Extras start only after every core requirement passes on the live URL ([#18](../../issues/18)). CI-1 is the exception: it is built in Milestone 1 so every core pull request is checked. The order below is the PRD's build order and cut list: if time runs short, drop from the bottom.
 
 | PRD ID | Feature | Issue | Status |
 | --- | --- | --- | --- |
-| CI-1 | Automated tests on every push and pull request (GitHub Actions) | [#19](../../issues/19) | Selected, must-have |
+| CI-1 | Automated tests on every push and pull request (GitHub Actions) | [#19](../../issues/19) | Selected, must-have, Milestone 1 |
 | UI-1 | Dark mode | [#20](../../issues/20) | Selected |
 | FILTER-1 | All, Open and Done filters, with "clear completed" | [#21](../../issues/21) | Selected |
 | DUE-1 | Due dates, with overdue items highlighted | [#22](../../issues/22) | Selected |
@@ -142,6 +142,7 @@ Rules:
 - Nobody pushes directly to `master` or `dev`. All changes reach `dev` through a reviewed pull request.
 - Only the project manager merges `dev` into `master`.
 - Branch protection on `master` and `dev` requires a pull request and the project manager's approval before merging. Force pushes and branch deletion are disabled on both.
+- Once the CI workflow ([#19](../../issues/19)) is running, its checks become required status checks on `dev` and `master`, so a pull request with failing checks cannot be merged.
 
 ## Labels
 

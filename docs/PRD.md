@@ -12,7 +12,7 @@ A first-time user can sign up, make a list and tick off an item on a phone or de
 - **Extras we agreed:** automated tests on every push, dark mode, filters with clear completed, due dates, drag-and-drop reordering, password reset or Google/GitHub sign-in, and list sharing.
 - **Out of scope:** the brief's optional accessibility goal, which we did not pick.
 
-The brief says extras come only after the core works, so no extra starts until every core requirement passes on the live URL.
+The brief says extras come only after the core works, so no extra starts until every core requirement passes on the live URL. The one exception is CI (CI-1), which starts in Milestone 1 because it protects the core work.
 
 ## Core requirements
 
@@ -257,13 +257,13 @@ This is a proposed plan. The core must be live by midday on December 31, or the 
 
 | When | Issues | Finished when |
 |------|--------|---------------|
-| Tue Dec 29, evening | [#1], [#2], [#17], [#11] | Skeleton is live at a public URL and API endpoints are agreed |
+| Tue Dec 29, evening | [#1], [#2], [#17], [#11], [#19] | Skeleton is live at a public URL, CI runs on every pull request and API endpoints are agreed |
 | Wed Dec 30 | [#3], [#4], [#5], [#10], [#6], [#7], [#8], [#9] | Accounts, lists and items work on the live URL |
 | Thu Dec 31, morning | [#12], [#18], [#13], [#14] | Core passes on phone and desktop; README and test account are ready |
-| Thu Dec 31, afternoon | [#19], [#20], [#21], [#22], [#23], [#24], [#25], [#26], in that order | Each extra is live and tested before the next one starts |
+| Thu Dec 31, afternoon | [#20], [#21], [#22], [#23], [#24], [#25], [#26], in that order | Each extra is live and tested before the next one starts |
 | Thu Dec 31, early evening | [#15] | Changes stop, final check passes and we submit |
 
-Seven extras are unlikely to fit in one afternoon, so treat this order as the cut list and drop from the end. CI, dark mode and filters come first because they carry the least risk. List sharing comes last.
+Six extras are unlikely to fit in one afternoon, so treat this order as the cut list and drop from the end. Dark mode and filters come first because they carry the least risk. List sharing comes last. CI (CI-1) was moved into Milestone 1 so that every core pull request is checked from the start.
 
 ### Milestone 1: Foundation
 
@@ -273,6 +273,7 @@ Seven extras are unlikely to fit in one afternoon, so treat this order as the cu
 | [#2] Set up the Svelte frontend skeleton | TECH-4, TECH-5 | None |
 | [#17] Create the PostgreSQL tables and migrations for users, sessions, lists, items (with due date and position) and list shares | DATA-1 | [#1] |
 | [#11] Deploy the frontend, API and database, with the app at a public HTTPS URL | TECH-1 | [#1], [#2] |
+| [#19] Run tests on every push with GitHub Actions | CI-1 | [#1], [#2] |
 
 ### Milestone 2: Core app
 
@@ -293,7 +294,6 @@ Seven extras are unlikely to fit in one afternoon, so treat this order as the cu
 
 | Issue | Covers | Depends on |
 |-------|--------|------------|
-| [#19] Run tests on every push with GitHub Actions | CI-1 | [#18] |
 | [#20] Add dark mode | UI-1 | [#18] |
 | [#21] Add All, Open and Done filters and clear completed | FILTER-1 | [#18] |
 | [#22] Add due dates and overdue highlighting | DUE-1 | [#18] |
