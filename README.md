@@ -4,7 +4,9 @@ Team warm-up project for the ATF AI Challenge (Stage 4: Team warmup). The goal i
 
 The product is deliberately simple. It is judged on how well it is built, secured and shipped, not on the number of features.
 
-**Team deadline:** 2 January 2027, 10:24 UTC.
+**ATF deadline:** 2 January 2027, 10:24 UTC. **Team target (PRD):** 31 December 2026.
+
+> **Read the [PRD](docs/PRD.md) before you start.** It is the team's agreed plan: the stack, database tables, API endpoints, error codes, build order and the extras we are building. Every issue links to the PRD sections it depends on. The organisers' [ATF brief](https://docs.google.com/document/d/1K1d0M4CAGJPE7cC6kz0zIwJjwKbTID6myBD7BNDvBkI/edit) is the source of the requirements, and submissions go through the [ATF build challenge](https://build.atfchallenge.org) portal.
 
 ## Contents
 
@@ -29,11 +31,11 @@ Every item in [Required features](#required-features) must work **on the live UR
 
 | Document | Purpose |
 | --- | --- |
-| [Warm-up exercise brief: To-Do List Web App](https://docs.google.com/document/d/1K1d0M4CAGJPE7cC6kz0zIwJjwKbTID6myBD7BNDvBkI/edit) | Official ATF brief. Source of every requirement, stretch goal and deliverable in this README and in the issues. |
+| [Product requirements document (PRD)](docs/PRD.md) | The team's agreed plan and the main reference for development: requirement IDs, stack, database tables, API endpoints, errors, build order and the extras we are building. Refer to it for every issue. |
+| [Warm-up exercise brief: To-Do List Web App](https://docs.google.com/document/d/1K1d0M4CAGJPE7cC6kz0zIwJjwKbTID6myBD7BNDvBkI/edit) | Official ATF brief from the organisers. Source of every requirement, stretch goal and deliverable. |
 | [ATF build challenge](https://build.atfchallenge.org) | Challenge portal where the live URL and repository are submitted. |
-| [Product requirements document](docs/PRD.md) | Team PRD, to be completed. Once filled in, the issues are updated from it and the selected stretch goals are recorded. |
 
-If this README and the brief disagree, the brief takes precedence.
+If the PRD or this README disagrees with the brief on a requirement, the brief takes precedence.
 
 ## Required features
 
@@ -72,7 +74,7 @@ All work is tracked as GitHub issues. Each required feature below is covered by 
 ## Technical requirements
 
 - **Hosting:** a public HTTPS URL that judges can open without installing anything, kept up through the judging period. Any platform is allowed (for example Vercel, Netlify, Render, Railway, Fly.io or a cloud VM).
-- **Stack:** any language, framework and database. Managed authentication services (Clerk, Auth0, Supabase, Firebase Auth) are allowed. The team's choice is recorded under [Project details](#project-details-to-be-completed-before-submission).
+- **Stack:** the brief allows any language, framework and database. The team uses Svelte, FastAPI and PostgreSQL, with login built in FastAPI (see [PRD: Tech stack](docs/PRD.md#tech-stack)).
 - **Security:** passwords are never stored in plain text; secrets and API keys are never committed to the repository; all traffic is over HTTPS.
 - **Responsive:** usable on a phone screen and a desktop browser.
 - **Usability:** a first-time user can sign up, create a list and tick off an item without instructions.
@@ -80,16 +82,21 @@ All work is tracked as GitHub issues. Each required feature below is covered by 
 
 ## Stretch goals
 
-Stretch goals are attempted only after every required feature works on the live URL. The selection is recorded in the [PRD](docs/PRD.md); each selected goal will then be opened as a new issue labelled `stretch goal`. Status of all items below: **to be decided**.
+The brief lists these as optional. The team's selection is recorded in the [PRD](docs/PRD.md#extra-features), and each selected goal has its own issue labelled `stretch goal`. Issues also labelled `must-have` are treated as required by the team.
 
-- Due dates on items, with overdue items highlighted
-- Reorder items by drag and drop
-- Filter a list by All, Open and Done, with a "clear completed" button
-- Password reset by email, or sign-in with Google or GitHub
-- Share a list with another user
-- Automated tests that run on every push (CI)
-- Accessibility: full keyboard use and screen-reader labels
-- Dark mode
+Extras start only after every core requirement passes on the live URL ([#17](../../issues/17)). The order below is the PRD's build order and cut list: if time runs short, drop from the bottom.
+
+| PRD ID | Feature | Issue | Status |
+| --- | --- | --- | --- |
+| CI-1 | Automated tests on every push and pull request (GitHub Actions) | [#18](../../issues/18) | Selected, must-have |
+| UI-1 | Dark mode | [#19](../../issues/19) | Selected |
+| FILTER-1 | All, Open and Done filters, with "clear completed" | [#20](../../issues/20) | Selected |
+| DUE-1 | Due dates, with overdue items highlighted | [#21](../../issues/21) | Selected |
+| ORDER-1 | Drag-and-drop reordering | [#22](../../issues/22) | Selected |
+| AUTH-6 | Google sign-in | [#23](../../issues/23) | Selected, must-have |
+| AUTH-6 | Password reset by email | [#24](../../issues/24) | Selected |
+| SHARE-1 | Share a list with another user | [#25](../../issues/25) | Selected, lowest priority |
+| — | Accessibility: full keyboard use and screen-reader labels | — | Not selected |
 
 ## Submission deliverables
 
@@ -106,7 +113,7 @@ Optional: a demo video of no more than three minutes walking through the app.
 
 The project manager (@smurftyy) owns this repository, assigns issues, reviews every pull request and controls all merges.
 
-1. **Pick an issue.** Open the [Issues](../../issues) tab and choose an open, unassigned issue. Filter by your role label (`backend`, `frontend`, `devops`, `qa`, `documentation`). Each issue lists the work, the acceptance criteria and the role it needs.
+1. **Pick an issue.** Open the [Issues](../../issues) tab and choose an open, unassigned issue. Filter by your role label (`backend`, `frontend`, `devops`, `qa`, `documentation`). Each issue lists the work, the acceptance criteria, the role it needs and the PRD sections to read.
 2. **Claim it.** Comment on the issue, for example: `I'd like to work on this.` Do not start until the project manager has assigned the issue to you. One person per issue unless the issue says otherwise.
 3. **Branch off `dev`.** Always start from the latest `dev`:
    ```bash
@@ -116,7 +123,7 @@ The project manager (@smurftyy) owns this repository, assigns issues, reviews ev
    ```
    Use `feature/` for new work, `fix/` for bug fixes and `docs/` for documentation, for example `feature/4-auth-api` or `fix/12-open-count`.
 4. **Commit in small, clear steps.** Write commit messages in the imperative mood, for example `Add sign-up endpoint`. Never commit secrets; use a local `.env` file (git-ignored) and document every variable in `.env.example`.
-5. **Open a pull request into `dev`.** Set the base branch to `dev`, not `master`. Put `Closes #<issue-number>` in the description so the issue links to the pull request, and complete the pull request checklist.
+5. **Open a pull request into `dev`.** Set the base branch to `dev`, not `master`. Start the title with the PRD IDs it covers (for example `AUTH-1 to AUTH-3: Add sign-up and login endpoints`), put `Closes #<issue-number>` in the description so the issue links to the pull request, and complete the pull request checklist.
 6. **Review.** The project manager reviews the pull request. Address any requested changes by pushing to the same branch. Once approved, the project manager merges it into `dev`.
 7. **Keep your branch current.** If `dev` moves while your pull request is open, merge or rebase the latest `dev` into your branch and resolve conflicts before review.
 
@@ -146,7 +153,8 @@ Rules:
 | `qa` | Testing and verification against the brief |
 | `documentation` | README and other documentation |
 | `required` | Required by the brief; must work on the live URL |
-| `stretch goal` | Optional feature, opened only once selected by the project manager |
+| `stretch goal` | Optional feature in the brief, selected by the team in the PRD |
+| `must-have` | Optional in the brief, but treated as required by the team |
 | `area: setup`, `area: auth`, `area: lists`, `area: items`, `area: security` | Part of the app the issue touches |
 
 ## Project details (to be completed before submission)
@@ -159,11 +167,16 @@ _To be completed._
 
 ### Stack
 
-_To be decided by the team and recorded here: frontend, backend, database, authentication approach._
+- **Frontend:** Svelte
+- **Backend:** FastAPI (Python)
+- **Database:** PostgreSQL
+- **Authentication:** built in FastAPI: Argon2id password hashing and server-side sessions in an HttpOnly, Secure cookie
+
+Details are in [PRD: Tech stack](docs/PRD.md#tech-stack).
 
 ### Hosting
 
-_To be completed: platform and live URL._
+_To be completed: platform and live URL. The host is still an open question in the PRD._
 
 ### Running locally
 
