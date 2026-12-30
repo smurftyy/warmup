@@ -18,8 +18,10 @@ The product is deliberately simple. It is judged on how well it is built, secure
 6. [Submission deliverables](#submission-deliverables)
 7. [How we work](#how-we-work)
 8. [Branching model](#branching-model)
-9. [Labels](#labels)
-10. [Project details](#project-details)
+9. [Continuous integration](#continuous-integration)
+10. [Releases](#releases)
+11. [Labels](#labels)
+12. [Project details](#project-details)
 
 ## Scope
 
@@ -134,6 +136,36 @@ Rules:
 - Only the project manager merges `dev` into `master`.
 - Branch protection on `master` requires a pull request and the project manager's approval before merging. Branch protection on `dev` requires a pull request but no approval. Force pushes and branch deletion are disabled on both.
 - Once the CI workflow ([#19](../../issues/19)) is running, its checks become required status checks on `dev` and `master`, so a pull request with failing checks cannot be merged.
+
+## Continuous integration
+
+The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) ([#19](../../issues/19)) runs on every push and pull request to `dev` and `master`. It has two jobs:
+
+| Job | Runs in | Steps |
+| --- | --- | --- |
+| `Backend` | `backend/` | Install `requirements.txt` and `requirements-dev.txt`, `ruff check .`, `mypy .`, `alembic upgrade head` (if `alembic.ini` exists), `pytest` against a PostgreSQL 17 service container |
+| `Frontend` | `frontend/` | `npm ci`, `npm run lint` and `npm run check` (if those scripts exist), `npm run build` |
+
+Each job skips its steps and passes until its folder exists, so pull requests made before [#1](../../issues/1) and [#2](../../issues/2) are merged are not blocked.
+
+What the code must provide for CI to pass:
+
+- **Backend:** `requirements.txt` for runtime dependencies and `requirements-dev.txt` containing at least `ruff`, `mypy` and `pytest`. Tests read the database from the `DATABASE_URL` environment variable; CI sets it to an empty PostgreSQL 17 database. If pytest finds no tests, the job passes with a warning; add tests with your feature.
+- **Frontend:** a committed `package-lock.json` and a `build` script in `package.json`. Add `lint` and `check` scripts (for example `svelte-check`) and CI runs them too.
+- Run the same commands locally before opening a pull request.
+
+Once the workflow has run, the project manager adds `Backend` and `Frontend` as required status checks on `dev` and `master`, so a pull request with failing checks cannot be merged.
+
+## Releases
+
+A release is a pull request from `dev` into `master`. `master` is what gets deployed, so releases are deliberate.
+
+- **Who:** only the project manager opens and merges release pull requests.
+- **When:** at the end of each milestone, before the final submission ([#15](../../issues/15)), or when the project manager decides a tested set of changes should go live.
+- **Title:** `Release: dev into master, <milestone or date>`, for example `Release: dev into master, Milestone 1`.
+- **Template:** open the release from [this link](https://github.com/smurftyy/warmup/compare/master...dev?quick_pull=1&template=release.md), which fills in the release template from `.github/PULL_REQUEST_TEMPLATE/release.md`. Feature pull requests into `dev` keep using the default template in `.github/pull_request_template.md`.
+- **Before merging:** CI passes on the latest `dev` commit and every pull request in the release has been reviewed. After merging, deploy from `master` and run a smoke test on the live URL.
+- **Merge method:** merge releases with **Create a merge commit**, never squash, so `dev`'s commits become part of `master`'s history and the next release has no conflicts. Feature pull requests into `dev` may be squash-merged.
 
 ## Labels
 
