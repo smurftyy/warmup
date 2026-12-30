@@ -181,7 +181,7 @@ CREATE INDEX ON list_shares (user_id);
 
 ## API endpoints
 
-All endpoints send and receive JSON. Everything except sign-up and login needs a valid session cookie; logout always succeeds.
+All endpoints send and receive JSON, except the Google sign-in routes, which redirect the browser. Everything except sign-up, login, the Google sign-in routes and the password reset routes needs a valid session cookie; logout always succeeds.
 
 | Method and path                              | Send                                  | Success                     | Who can use it      |
 |----------------------------------------------|---------------------------------------|-----------------------------|---------------------|
@@ -202,8 +202,12 @@ All endpoints send and receive JSON. Everything except sign-up and login needs a
 | GET /api/lists/{list_id}/shares              | Nothing                               | 200, people with access     | Owner               |
 | POST /api/lists/{list_id}/shares             | email                                 | 201, person added           | Owner               |
 | DELETE /api/lists/{list_id}/shares/{user_id} | Nothing                               | 204                         | Owner               |
+| GET /api/auth/google/start | Nothing | 302, redirect to Google | Anyone |
+| GET /api/auth/google/callback | code and state from Google | 302, redirect to the lists screen; also logs in | Anyone |
+| POST /api/auth/password-reset/request | email | 202, the same response whether or not the account exists | Anyone |
+| POST /api/auth/password-reset/confirm | token, new password | 204; the token is used up | Anyone with a valid token |
 
-The three shares endpoints belong to SHARE-1, the lowest-priority extra, so build them last.
+The three shares endpoints belong to SHARE-1, the lowest-priority extra, so build them last. The four AUTH-6 routes are proposed: Google sign-in ([#24]) and password reset ([#25]) confirm or adjust them in their pull requests and update this table.
 
 - **Filters:** these need no endpoint. The frontend filters the items it already has.
 - **Removing a due date:** send due_date as null. The backend must treat a missing field as "no change".
@@ -226,7 +230,7 @@ Each endpoint returns the object itself, without the outer key. role is owner or
 
 | Status | Meaning                                                                                                                              |
 |--------|--------------------------------------------------------------------------------------------------------------------------------------|
-| 400    | The owner tried to share a list with themselves                                                                                      |
+| 400    | The owner tried to share a list with themselves; a reset token is invalid, expired or already used; or the Google sign-in state check failed |
 | 401    | Not logged in, or wrong email or password                                                                                            |
 | 403    | A collaborator tried an owner-only action                                                                                            |
 | 404    | The list or item does not exist or the user has no access; or no account has that email when sharing                                 |
@@ -300,7 +304,7 @@ Six extras are unlikely to fit in one afternoon, so treat this order as the cut 
 | [#23] Add drag-and-drop reordering | ORDER-1 | [#18] |
 | [#24] Add Google sign-in | AUTH-6 | [#18] |
 | [#25] Add password reset by email | AUTH-6 | [#18] |
-| [#26] Share a list and remove access | SHARE-1 | [#19] |
+| [#26] Share a list and remove access | SHARE-1 | [#18], [#19] |
 
 Milestone 3 is listed in build order. If time runs short, cut from the bottom of Milestone 3 and never from Milestone 2.
 
