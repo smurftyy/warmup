@@ -4,7 +4,9 @@ Team warm-up project for the ATF AI Challenge (Stage 4: Team warmup). The goal i
 
 The product is deliberately simple. It is judged on how well it is built, secured and shipped, not on the number of features.
 
-**Team deadline:** 2 January 2027, 10:24 UTC.
+**ATF deadline:** 2 January 2027, 10:24 UTC. **Team target (PRD):** 31 December 2026.
+
+> **Read the [PRD](docs/PRD.md) before you start.** It is the team's agreed plan: the stack, database tables, API endpoints, error codes, build order and the extras we are building. Every issue links to the PRD sections it depends on. The organisers' [ATF brief](https://docs.google.com/document/d/1K1d0M4CAGJPE7cC6kz0zIwJjwKbTID6myBD7BNDvBkI/edit) is the source of the requirements, and submissions go through the [ATF build challenge](https://build.atfchallenge.org) portal.
 
 ## Contents
 
@@ -17,7 +19,7 @@ The product is deliberately simple. It is judged on how well it is built, secure
 7. [How we work](#how-we-work)
 8. [Branching model](#branching-model)
 9. [Labels](#labels)
-10. [Project details (to be completed before submission)](#project-details-to-be-completed-before-submission)
+10. [Project details](#project-details)
 
 ## Scope
 
@@ -29,76 +31,72 @@ Every item in [Required features](#required-features) must work **on the live UR
 
 | Document | Purpose |
 | --- | --- |
-| [Warm-up exercise brief: To-Do List Web App](https://docs.google.com/document/d/1K1d0M4CAGJPE7cC6kz0zIwJjwKbTID6myBD7BNDvBkI/edit) | Official ATF brief. Source of every requirement, stretch goal and deliverable in this README and in the issues. |
+| [Product requirements document (PRD)](docs/PRD.md) | The team's agreed plan and the main reference for development: requirement IDs, stack, database tables, API endpoints, errors, build order and the extras we are building. Refer to it for every issue. |
+| [Warm-up exercise brief: To-Do List Web App](https://docs.google.com/document/d/1K1d0M4CAGJPE7cC6kz0zIwJjwKbTID6myBD7BNDvBkI/edit) | Official ATF brief from the organisers. Source of every requirement, stretch goal and deliverable. |
 | [ATF build challenge](https://build.atfchallenge.org) | Challenge portal where the live URL and repository are submitted. |
-| [Product requirements document](docs/PRD.md) | Team PRD, to be completed. Once filled in, the issues are updated from it and the selected stretch goals are recorded. |
 
-If this README and the brief disagree, the brief takes precedence.
+If the PRD or this README disagrees with the brief on a requirement, the brief takes precedence.
 
 ## Required features
 
-All work is tracked as GitHub issues. Each required feature below is covered by at least one issue labelled `required`.
+All core requirements come from the brief and carry the PRD's IDs, which are used in issue and pull request titles. Every row must work on the live URL. Full acceptance criteria are in [PRD: Core requirements](docs/PRD.md#core-requirements).
 
-### Authentication
-
-1. A new user can sign up with an email (or username) and password.
-2. A registered user can log in and log out.
-3. The session persists across page refreshes until the user logs out or it expires.
-4. Signed-out visitors cannot see or reach any list data; they are redirected to the login page.
-5. Login and sign-up show clear errors for wrong credentials, duplicate accounts and empty fields.
-
-### Lists
-
-1. A logged-in user can create a new list with a name.
-2. The user can rename a list.
-3. The user can delete a list, with a confirmation step.
-4. The user sees all of their own lists, and only their own.
-
-### Items
-
-1. The user can add an item to a list.
-2. The user can edit an item's text.
-3. The user can mark an item as done, and mark it as not done again.
-4. Done items are visibly different from open items (for example, struck through or moved to the bottom).
-5. The user can delete an item.
-6. Each list shows how many items are open.
-
-### Data
-
-1. All lists and items are stored on the server, not only in the browser.
-2. A user who logs in from a different browser or device sees the same lists and items.
-3. One user can never read or change another user's data, including by editing URLs or API requests.
+| PRD ID | Requirement | Done when | Issues |
+| --- | --- | --- | --- |
+| AUTH-1 | Sign up | A new user can register with an email and a password | [#3](../../issues/3), [#4](../../issues/4) |
+| AUTH-2 | Log in and log out | Login opens the user's lists; logout ends the session | [#3](../../issues/3), [#4](../../issues/4) |
+| AUTH-3 | Persistent session | Refreshing the page keeps the user logged in | [#3](../../issues/3), [#5](../../issues/5) |
+| AUTH-4 | Protected pages | A signed-out visitor is redirected to login | [#5](../../issues/5) |
+| AUTH-5 | Clear errors | Bad credentials, duplicate accounts and empty fields each show a clear message | [#3](../../issues/3), [#4](../../issues/4) |
+| LIST-1 | Create and rename lists | The change is still there after a refresh | [#6](../../issues/6), [#7](../../issues/7) |
+| LIST-2 | Delete a list | The app asks for confirmation first | [#6](../../issues/6), [#7](../../issues/7) |
+| LIST-3 | Private lists | Users see only their own lists (SHARE-1 adds lists shared with them) | [#6](../../issues/6), [#10](../../issues/10) |
+| ITEM-1 | Add, edit and delete items | Each change is still there after a refresh | [#8](../../issues/8), [#9](../../issues/9) |
+| ITEM-2 | Mark done or not done | It works both ways, and done items look different | [#8](../../issues/8), [#9](../../issues/9) |
+| ITEM-3 | Open-item count | Each list shows how many items are not done | [#6](../../issues/6), [#9](../../issues/9) |
+| DATA-1 | Server-side storage | The same account shows the same data in another browser or device | [#17](../../issues/17), [#11](../../issues/11) |
+| DATA-2 | Data isolation | Changing an ID in a URL or API call never exposes or alters another user's data | [#10](../../issues/10) |
 
 ## Technical requirements
 
-- **Hosting:** a public HTTPS URL that judges can open without installing anything, kept up through the judging period. Any platform is allowed (for example Vercel, Netlify, Render, Railway, Fly.io or a cloud VM).
-- **Stack:** any language, framework and database. Managed authentication services (Clerk, Auth0, Supabase, Firebase Auth) are allowed. The team's choice is recorded under [Project details](#project-details-to-be-completed-before-submission).
-- **Security:** passwords are never stored in plain text; secrets and API keys are never committed to the repository; all traffic is over HTTPS.
-- **Responsive:** usable on a phone screen and a desktop browser.
-- **Usability:** a first-time user can sign up, create a list and tick off an item without instructions.
-- **Reproducible:** another developer can run the app locally by following this README.
+| PRD ID | Requirement | Issues |
+| --- | --- | --- |
+| TECH-1 | The app runs at a public HTTPS URL with nothing to install, and stays up through judging | [#11](../../issues/11) |
+| TECH-2 | Passwords are hashed (Argon2id), never stored as plain text | [#3](../../issues/3) |
+| TECH-3 | Secrets stay out of the repository, including its commit history | [#1](../../issues/1), [#11](../../issues/11) |
+| TECH-4 | Every screen works on phone and desktop | [#2](../../issues/2), [#12](../../issues/12) |
+| TECH-5 | Someone new can run the app locally by following this README | [#1](../../issues/1), [#2](../../issues/2) |
+
+The brief also requires that a first-time user can sign up, create a list and tick off an item without instructions. The stack is Svelte, FastAPI and PostgreSQL, with login built in FastAPI (see [PRD: Tech stack](docs/PRD.md#tech-stack)).
 
 ## Stretch goals
 
-Stretch goals are attempted only after every required feature works on the live URL. The selection is recorded in the [PRD](docs/PRD.md); each selected goal will then be opened as a new issue labelled `stretch goal`. Status of all items below: **to be decided**.
+The brief lists these as optional. The team's selection is recorded in the [PRD](docs/PRD.md#extra-features), and each selected goal has its own issue labelled `stretch goal`. Issues also labelled `must-have` are treated as required by the team.
 
-- Due dates on items, with overdue items highlighted
-- Reorder items by drag and drop
-- Filter a list by All, Open and Done, with a "clear completed" button
-- Password reset by email, or sign-in with Google or GitHub
-- Share a list with another user
-- Automated tests that run on every push (CI)
-- Accessibility: full keyboard use and screen-reader labels
-- Dark mode
+Extras start only after every core requirement passes on the live URL ([#18](../../issues/18)). CI-1 is the exception: it is built in Milestone 1 so every core pull request is checked. The order below is the PRD's build order and cut list: if time runs short, drop from the bottom.
+
+| PRD ID | Feature | Issue | Status |
+| --- | --- | --- | --- |
+| CI-1 | Automated tests on every push and pull request (GitHub Actions) | [#19](../../issues/19) | Selected, must-have, Milestone 1 |
+| UI-1 | Dark mode | [#20](../../issues/20) | Selected |
+| FILTER-1 | All, Open and Done filters, with "clear completed" | [#21](../../issues/21) | Selected |
+| DUE-1 | Due dates, with overdue items highlighted | [#22](../../issues/22) | Selected |
+| ORDER-1 | Drag-and-drop reordering | [#23](../../issues/23) | Selected |
+| AUTH-6 | Google sign-in | [#24](../../issues/24) | Selected, must-have |
+| AUTH-6 | Password reset by email | [#25](../../issues/25) | Selected |
+| SHARE-1 | Share a list with another user | [#26](../../issues/26) | Selected, lowest priority |
+| — | Accessibility: full keyboard use and screen-reader labels | — | Not selected |
 
 ## Submission deliverables
 
 The project manager submits all four items before the deadline. A submission without a live URL is not judged.
 
-- [ ] Live URL of the deployed app
+- [ ] Live URL of the deployed app ([#11](../../issues/11))
 - [ ] Repository link (this repository, public)
-- [ ] README covering what was built, the stack and hosting used, how to run it locally, and any known issues
-- [ ] Test account (email and password) with at least one list containing a mix of done and open items
+- [ ] README covering what was built, the stack and hosting used, how to run it locally, and any known issues (see [Project details](#project-details))
+- [ ] Test account (email and password) with at least one list containing a mix of done and open items ([#14](../../issues/14))
+
+The final check and submission are tracked in [#15](../../issues/15).
 
 Optional: a demo video of no more than three minutes walking through the app.
 
@@ -106,7 +104,7 @@ Optional: a demo video of no more than three minutes walking through the app.
 
 The project manager (@smurftyy) owns this repository, assigns issues, reviews every pull request and controls all merges.
 
-1. **Pick an issue.** Open the [Issues](../../issues) tab and choose an open, unassigned issue. Filter by your role label (`backend`, `frontend`, `devops`, `qa`, `documentation`). Each issue lists the work, the acceptance criteria and the role it needs.
+1. **Pick an issue.** Open the [Issues](../../issues) tab and choose an open, unassigned issue. Filter by your role label (`backend`, `frontend`, `devops`, `qa`, `documentation`). Each issue lists the work, the acceptance criteria, the role it needs and the PRD sections to read.
 2. **Claim it.** Comment on the issue, for example: `I'd like to work on this.` Do not start until the project manager has assigned the issue to you. One person per issue unless the issue says otherwise.
 3. **Branch off `dev`.** Always start from the latest `dev`:
    ```bash
@@ -116,8 +114,8 @@ The project manager (@smurftyy) owns this repository, assigns issues, reviews ev
    ```
    Use `feature/` for new work, `fix/` for bug fixes and `docs/` for documentation, for example `feature/4-auth-api` or `fix/12-open-count`.
 4. **Commit in small, clear steps.** Write commit messages in the imperative mood, for example `Add sign-up endpoint`. Never commit secrets; use a local `.env` file (git-ignored) and document every variable in `.env.example`.
-5. **Open a pull request into `dev`.** Set the base branch to `dev`, not `master`. Put `Closes #<issue-number>` in the description so the issue links to the pull request, and complete the pull request checklist.
-6. **Review.** The project manager reviews the pull request. Address any requested changes by pushing to the same branch. Once approved, the project manager merges it into `dev`.
+5. **Open a pull request into `dev`.** Set the base branch to `dev`, not `master`. Start the title with the PRD IDs it covers (for example `AUTH-1 to AUTH-3: Add sign-up and login endpoints`), put `Closes #<issue-number>` in the description so the issue links to the pull request, and complete the pull request checklist.
+6. **Review.** Codex posts an automated review and the project manager reviews the pull request. Address any requested changes by pushing to the same branch. When it is ready, the project manager merges it into `dev`.
 7. **Keep your branch current.** If `dev` moves while your pull request is open, merge or rebase the latest `dev` into your branch and resolve conflicts before review.
 
 Questions about an issue go in that issue's comments, so the discussion stays with the work.
@@ -127,14 +125,15 @@ Questions about an issue go in that issue's comments, so the discussion stays wi
 | Branch | Purpose | Who merges into it |
 | --- | --- | --- |
 | `master` | Stable, release-ready code. The deployed app is built from this branch. | Project manager only, by merging `dev` into `master` |
-| `dev` | Integration branch. All feature work lands here first and is tested together. | Project manager only, by merging approved pull requests |
+| `dev` | Integration branch. All feature work lands here first and is tested together. | Project manager only, by merging reviewed pull requests (no formal approval required) |
 | `feature/*`, `fix/*`, `docs/*` | One branch per issue, created from `dev`. | The developer assigned to the issue |
 
 Rules:
 
 - Nobody pushes directly to `master` or `dev`. All changes reach `dev` through a reviewed pull request.
 - Only the project manager merges `dev` into `master`.
-- Branch protection on `master` and `dev` requires a pull request and the project manager's approval before merging. Force pushes and branch deletion are disabled on both.
+- Branch protection on `master` requires a pull request and the project manager's approval before merging. Branch protection on `dev` requires a pull request but no approval. Force pushes and branch deletion are disabled on both.
+- Once the CI workflow ([#19](../../issues/19)) is running, its checks become required status checks on `dev` and `master`, so a pull request with failing checks cannot be merged.
 
 ## Labels
 
@@ -146,33 +145,77 @@ Rules:
 | `qa` | Testing and verification against the brief |
 | `documentation` | README and other documentation |
 | `required` | Required by the brief; must work on the live URL |
-| `stretch goal` | Optional feature, opened only once selected by the project manager |
+| `stretch goal` | Optional feature in the brief, selected by the team in the PRD |
+| `must-have` | Optional in the brief, but treated as required by the team |
 | `area: setup`, `area: auth`, `area: lists`, `area: items`, `area: security` | Part of the app the issue touches |
 
-## Project details (to be completed before submission)
+## Project details
 
-These sections are filled in as the work is done (see the documentation issue). They form the submission README required by the brief.
+This section is the submission README required by the brief. Parts that depend on code or hosting that do not exist yet are marked _pending_ and are filled in as the linked issues are merged.
 
 ### What was built
 
-_To be completed._
+_Pending: this describes the product as planned in the PRD. Confirm it against the live app before submission._
+
+A to-do list web app with user accounts. A user signs up with an email and password, creates named lists, adds items, ticks them off and sees how many items are still open. All data is stored on the server and is private to its owner, so the same account shows the same lists on any device.
+
+Extras selected in the PRD, in build order: automated tests on every push (CI-1), dark mode (UI-1), All, Open and Done filters with clear completed (FILTER-1), due dates with overdue highlighting (DUE-1), drag-and-drop reordering (ORDER-1), Google sign-in and password reset (AUTH-6), and list sharing (SHARE-1). Update this paragraph at submission to list only the extras that shipped.
 
 ### Stack
 
-_To be decided by the team and recorded here: frontend, backend, database, authentication approach._
+| Layer | Technology | Responsible for |
+| --- | --- | --- |
+| Frontend | Svelte | Screens, form errors, responsive layout, filters, drag and drop, dark mode |
+| Backend | FastAPI (Python) | Login, sessions, access checks, list and item endpoints |
+| Database | PostgreSQL | Users, sessions, lists, items and list shares |
+
+- The browser talks only to the API, and only the API talks to the database.
+- Login is built in FastAPI without a managed auth service: Argon2id password hashing, and server-side sessions stored in PostgreSQL with only a hash of the session token. The token is kept in an HttpOnly, Secure, SameSite=Lax cookie.
+- The API contract is in [PRD: API endpoints](docs/PRD.md#api-endpoints). When the backend runs, FastAPI serves interactive API docs at `/docs`.
+- The schema is in [PRD: Database tables](docs/PRD.md#database-tables).
 
 ### Hosting
 
-_To be completed: platform and live URL._
+_Pending: the host is an open question in the [PRD](docs/PRD.md#open-questions); the deployment is tracked in [#11](../../issues/11)._ Production is deployed from `master`. The frontend and API should be served from the same site so the SameSite=Lax session cookie works; if they are not, the cookie and CORS settings used must be documented here.
+
+- **Live URL:** _pending_
 
 ### Running locally
 
-_To be completed: prerequisites, installation, environment variables (see `.env.example`), database setup and start commands._
+#### Prerequisites
+
+- Python and pip (backend)
+- Node.js and npm (frontend)
+- PostgreSQL (local install or a container)
+
+Exact versions are pinned in the backend and frontend project files when [#1](../../issues/1) and [#2](../../issues/2) are merged.
+
+#### Environment variables
+
+_Pending: `.env.example` is created by [#1](../../issues/1)._ Once it exists, copy it to `.env` and fill in the values. Never commit `.env`. The variables below are what the PRD requires; the final names are set in `.env.example`.
+
+| Purpose | Needed by |
+| --- | --- |
+| PostgreSQL connection string | Backend ([#1](../../issues/1), [#17](../../issues/17)) |
+| Session lifetime and cookie settings | Login ([#3](../../issues/3)) |
+| Allowed frontend origin, for rejecting cross-origin state-changing requests | Login ([#3](../../issues/3)) |
+| API base URL used by the frontend | Frontend ([#2](../../issues/2)) |
+| Google OAuth client ID and secret | Google sign-in ([#24](../../issues/24)) |
+| Transactional email service key and sender address | Password reset ([#25](../../issues/25)) |
+
+#### Steps
+
+_Pending: added by [#1](../../issues/1) (backend), [#2](../../issues/2) (frontend) and [#17](../../issues/17) (migrations)._ The steps will cover:
+
+1. Create the database and run the migrations.
+2. Install the backend dependencies and start the API.
+3. Install the frontend dependencies and start the app.
+4. Run the backend and frontend tests (the same checks CI runs, [#19](../../issues/19)).
 
 ### Test account
 
-_To be completed: email and password of the seeded judging account._
+_Pending: created on the live app in [#14](../../issues/14). The password is shared with the judges through the submission form, not in this repository._
 
 ### Known issues
 
-_To be completed._
+None recorded yet. Add any feature that does not work, or works with limits, before submission.
