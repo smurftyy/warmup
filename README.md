@@ -115,7 +115,7 @@ The project manager (@smurftyy) owns this repository, assigns issues, reviews ev
    Use `feature/` for new work, `fix/` for bug fixes and `docs/` for documentation, for example `feature/4-auth-api` or `fix/12-open-count`.
 4. **Commit in small, clear steps.** Write commit messages in the imperative mood, for example `Add sign-up endpoint`. Never commit secrets; use a local `.env` file (git-ignored) and document every variable in `.env.example`.
 5. **Open a pull request into `dev`.** Set the base branch to `dev`, not `master`. Start the title with the PRD IDs it covers (for example `AUTH-1 to AUTH-3: Add sign-up and login endpoints`), put `Closes #<issue-number>` in the description so the issue links to the pull request, and complete the pull request checklist.
-6. **Review.** The project manager reviews the pull request. Address any requested changes by pushing to the same branch. Once approved, the project manager merges it into `dev`.
+6. **Review.** Codex posts an automated review and the project manager reviews the pull request. Address any requested changes by pushing to the same branch. When it is ready, the project manager merges it into `dev`.
 7. **Keep your branch current.** If `dev` moves while your pull request is open, merge or rebase the latest `dev` into your branch and resolve conflicts before review.
 
 Questions about an issue go in that issue's comments, so the discussion stays with the work.
@@ -125,14 +125,14 @@ Questions about an issue go in that issue's comments, so the discussion stays wi
 | Branch | Purpose | Who merges into it |
 | --- | --- | --- |
 | `master` | Stable, release-ready code. The deployed app is built from this branch. | Project manager only, by merging `dev` into `master` |
-| `dev` | Integration branch. All feature work lands here first and is tested together. | Project manager only, by merging approved pull requests |
+| `dev` | Integration branch. All feature work lands here first and is tested together. | Project manager only, by merging reviewed pull requests (no formal approval required) |
 | `feature/*`, `fix/*`, `docs/*` | One branch per issue, created from `dev`. | The developer assigned to the issue |
 
 Rules:
 
 - Nobody pushes directly to `master` or `dev`. All changes reach `dev` through a reviewed pull request.
 - Only the project manager merges `dev` into `master`.
-- Branch protection on `master` and `dev` requires a pull request and the project manager's approval before merging. Force pushes and branch deletion are disabled on both.
+- Branch protection on `master` requires a pull request and the project manager's approval before merging. Branch protection on `dev` requires a pull request but no approval. Force pushes and branch deletion are disabled on both.
 - Once the CI workflow ([#19](../../issues/19)) is running, its checks become required status checks on `dev` and `master`, so a pull request with failing checks cannot be merged.
 
 ## Labels
