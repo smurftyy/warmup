@@ -165,7 +165,7 @@ A release is a pull request from `dev` into `master`. `master` is what gets depl
 - **Title:** `Release: dev into master, <milestone or date>`, for example `Release: dev into master, Milestone 1`.
 - **Template:** open the release from [this link](https://github.com/smurftyy/warmup/compare/master...dev?quick_pull=1&template=release.md), which fills in the release template from `.github/PULL_REQUEST_TEMPLATE/release.md`. Feature pull requests into `dev` keep using the default template in `.github/pull_request_template.md`.
 - **Before merging:** CI passes on the latest `dev` commit and every pull request in the release has been reviewed. After merging, deploy from `master` and run a smoke test on the live URL.
-- **Merge method:** merge releases with **Create a merge commit**, never squash, so `master`'s history stays part of `dev` and the next release has no conflicts. Feature pull requests into `dev` may be squash-merged.
+- **Merge method:** merge releases with **Create a merge commit**, never squash, so `dev`'s commits become part of `master`'s history and the next release has no conflicts. Feature pull requests into `dev` may be squash-merged.
 
 ## Labels
 
