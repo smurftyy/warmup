@@ -125,7 +125,7 @@ Questions about an issue go in that issue's comments, so the discussion stays wi
 | Branch | Purpose | Who merges into it |
 | --- | --- | --- |
 | `master` | Stable, release-ready code. The deployed app is built from this branch. | Project manager only, by merging `dev` into `master` |
-| `dev` | Integration branch. All feature work lands here first and is tested together. | Project manager only, by merging approved pull requests |
+| `dev` | Integration branch. All feature work lands here first and is tested together. | Project manager only, by merging reviewed pull requests (no formal approval required) |
 | `feature/*`, `fix/*`, `docs/*` | One branch per issue, created from `dev`. | The developer assigned to the issue |
 
 Rules:
