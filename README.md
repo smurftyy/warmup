@@ -267,7 +267,7 @@ npm test
 npm run build
 ```
 
-CI runs the same commands except `npm test` ([#19](../../issues/19)). The build is written to `frontend/build/`. It is a single-page app, so the host must serve `index.html` for any path that is not a file.
+CI runs the same commands ([#19](../../issues/19), [#35](../../issues/35)). The build is written to `frontend/build/`. It is a single-page app, so the host must serve `index.html` for any path that is not a file.
 
 ### Test account
 
