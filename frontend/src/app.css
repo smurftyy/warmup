@@ -1,0 +1,60 @@
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+
+:root {
+	--color-page: #f4f6f8;
+	--color-surface: #ffffff;
+	--color-text: #16202b;
+	--color-text-muted: #4d5b69;
+	--color-line: #d3dae1;
+	--color-accent: #0a5c63;
+
+	--font-body: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+	--content-width: 44rem;
+	--gutter: clamp(1rem, 4vw, 2rem);
+
+	color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--color-page);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+h1 {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+
+p {
+	margin: 0 0 1rem;
+}
+
+a {
+	color: var(--color-accent);
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-accent);
+	outline-offset: 2px;
+}
