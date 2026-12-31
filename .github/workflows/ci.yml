@@ -134,6 +134,10 @@ jobs:
         if: steps.detect.outputs.present == 'true'
         run: npm run check --if-present
 
+      - name: Test
+        if: steps.detect.outputs.present == 'true'
+        run: npm run test --if-present
+
       - name: Build
         if: steps.detect.outputs.present == 'true'
         run: npm run build
