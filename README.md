@@ -144,14 +144,14 @@ The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) ([#19](..
 | Job | Runs in | Steps |
 | --- | --- | --- |
 | `Backend` | `backend/` | Install `requirements.txt` and `requirements-dev.txt`, `ruff check .`, `mypy .`, `alembic upgrade head` (if `alembic.ini` exists), `pytest` against a PostgreSQL 17 service container |
-| `Frontend` | `frontend/` | `npm ci`, `npm run lint` and `npm run check` (if those scripts exist), `npm run build` |
+| `Frontend` | `frontend/` | `npm ci`, `npm run lint`, `npm run check` and `npm run test` (if those scripts exist), `npm run build` |
 
 Each job skips its steps and passes until its folder exists, so pull requests made before [#1](../../issues/1) and [#2](../../issues/2) are merged are not blocked.
 
 What the code must provide for CI to pass:
 
 - **Backend:** `requirements.txt` for runtime dependencies and `requirements-dev.txt` containing at least `ruff`, `mypy` and `pytest`. Tests read the database from the `DATABASE_URL` environment variable; CI sets it to an empty PostgreSQL 17 database. If pytest finds no tests, the job passes with a warning; add tests with your feature.
-- **Frontend:** a committed `package-lock.json` and a `build` script in `package.json`. Add `lint` and `check` scripts (for example `svelte-check`) and CI runs them too.
+- **Frontend:** a committed `package-lock.json` and a `build` script in `package.json`. Add `lint`, `check` (for example `svelte-check`) and `test` scripts and CI runs them too. The `test` script must exit when the tests finish (for example `vitest --run`), not stay in watch mode.
 - Run the same commands locally before opening a pull request.
 
 Once the workflow has run, the project manager adds `Backend` and `Frontend` as required status checks on `dev` and `master`, so a pull request with failing checks cannot be merged.
