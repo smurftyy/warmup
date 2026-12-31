@@ -14,9 +14,12 @@ export default defineConfig({
 			adapter: adapter({ fallback: 'index.html' })
 		})
 	],
+	server: {
+		// Forward API requests to the local backend so the session cookie stays same-site.
+		proxy: { '/api': 'http://localhost:8000' }
+	},
 	test: {
 		expect: { requireAssertions: true },
-		passWithNoTests: true,
 		projects: [
 			{
 				extends: './vite.config.ts',
