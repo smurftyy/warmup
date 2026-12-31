@@ -217,10 +217,10 @@ _Pending: the host is an open question in the [PRD](docs/PRD.md#open-questions);
 #### Prerequisites
 
 - Python and pip (backend)
-- Node.js and npm (frontend)
+- Node.js 22.17 or newer and npm (frontend); CI uses Node.js 24
 - PostgreSQL (local install or a container)
 
-Exact versions are pinned in the backend and frontend project files when [#1](../../issues/1) and [#2](../../issues/2) are merged.
+Frontend package versions are pinned in `frontend/package-lock.json`. Backend versions are pinned when [#1](../../issues/1) is merged.
 
 #### Environment variables
 
@@ -231,18 +231,43 @@ _Pending: `.env.example` is created by [#1](../../issues/1)._ Once it exists, co
 | PostgreSQL connection string | Backend ([#1](../../issues/1), [#17](../../issues/17)) |
 | Session lifetime and cookie settings | Login ([#3](../../issues/3)) |
 | Allowed frontend origin, for rejecting cross-origin state-changing requests | Login ([#3](../../issues/3)) |
-| API base URL used by the frontend | Frontend ([#2](../../issues/2)) |
+| API base URL used by the frontend: `VITE_API_BASE_URL`, optional, defaults to `/api` (see `frontend/.env.example`) | Frontend ([#2](../../issues/2)) |
 | Google OAuth client ID and secret | Google sign-in ([#24](../../issues/24)) |
 | Transactional email service key and sender address | Password reset ([#25](../../issues/25)) |
 
 #### Steps
 
-_Pending: added by [#1](../../issues/1) (backend), [#2](../../issues/2) (frontend) and [#17](../../issues/17) (migrations)._ The steps will cover:
+**Database and backend**
 
-1. Create the database and run the migrations.
-2. Install the backend dependencies and start the API.
-3. Install the frontend dependencies and start the app.
-4. Run the backend and frontend tests (the same checks CI runs, [#19](../../issues/19)).
+_Pending: added by [#1](../../issues/1) (backend) and [#17](../../issues/17) (migrations)._ The steps will cover creating the database, running the migrations, installing the backend dependencies, starting the API and running its tests.
+
+**Frontend**
+
+Install the dependencies once:
+
+```bash
+cd frontend
+npm ci
+```
+
+Start the app, then open <http://localhost:5173>:
+
+```bash
+npm run dev
+```
+
+The development server forwards requests for `/api` to the backend at `http://localhost:8000`. The pages open without the backend running, but API requests fail. To use a different API address, copy `frontend/.env.example` to `frontend/.env` and change `VITE_API_BASE_URL`.
+
+Before opening a pull request, run the checks from `frontend/`:
+
+```bash
+npm run lint
+npm run check
+npm test
+npm run build
+```
+
+CI runs the same commands except `npm test` ([#19](../../issues/19)). The build is written to `frontend/build/`. It is a single-page app, so the host must serve `index.html` for any path that is not a file.
 
 ### Test account
 
