@@ -5,6 +5,13 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { logOut } from './auth';
 
+	interface Props {
+		/** For the sidebar: no text, and errors show above the button. */
+		iconOnly?: boolean;
+	}
+
+	let { iconOnly = false }: Props = $props();
+
 	let sending = $state(false);
 	let error = $state('');
 
@@ -25,11 +32,11 @@
 	}
 </script>
 
-<button type="button" disabled={sending} onclick={submit}>
+<button class={{ iconOnly }} type="button" disabled={sending} onclick={submit}>
 	<Icon name="log-out" />
-	Log out
+	<span class={{ 'visually-hidden': iconOnly }}>Log out</span>
 </button>
-{#if error}<p role="alert">{error}</p>{/if}
+{#if error}<p class={{ above: iconOnly }} role="alert">{error}</p>{/if}
 
 <style>
 	button {
@@ -61,6 +68,21 @@
 		color: var(--color-text-muted);
 	}
 
+	.iconOnly {
+		width: 36px;
+		min-height: 36px;
+		flex: none;
+		justify-content: center;
+		padding: 0;
+		border: 0;
+		background: none;
+		box-shadow: none;
+	}
+
+	.iconOnly:hover {
+		background: rgb(23 38 45 / 0.06);
+	}
+
 	p {
 		position: absolute;
 		z-index: 1;
@@ -75,5 +97,12 @@
 		font-size: 0.875rem;
 		font-weight: 500;
 		line-height: 20px;
+	}
+
+	.above {
+		top: auto;
+		right: 0;
+		bottom: calc(100% + 8px);
+		left: 0;
 	}
 </style>
