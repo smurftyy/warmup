@@ -1,14 +1,34 @@
+<script lang="ts" module>
+	export type IconName =
+		| 'mail'
+		| 'lock'
+		| 'eye'
+		| 'eye-off'
+		| 'log-out'
+		| 'lists'
+		| 'bag'
+		| 'book'
+		| 'bolt'
+		| 'house'
+		| 'plus'
+		| 'more'
+		| 'pencil'
+		| 'trash';
+</script>
+
 <script lang="ts">
 	interface Props {
-		name: 'mail' | 'lock' | 'eye' | 'eye-off' | 'log-out';
+		name: IconName;
+		/** Width and height in pixels. */
+		size?: number;
 	}
 
-	let { name }: Props = $props();
+	let { name, size = 16 }: Props = $props();
 </script>
 
 <svg
-	width="16"
-	height="16"
+	width={size}
+	height={size}
 	viewBox="0 0 24 24"
 	fill="none"
 	stroke="currentColor"
@@ -26,6 +46,49 @@
 	{:else if name === 'log-out'}
 		<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
 		<path d="M16 17l5-5-5-5M21 12H9" />
+	{:else if name === 'lists'}
+		<rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.14" />
+		<path d="M8 9h8M8 13h8M8 17h5" />
+	{:else if name === 'bag'}
+		<path d="M6 7h12l-1 12H7L6 7z" fill="currentColor" fill-opacity="0.16" />
+		<path d="M9 7V5a3 3 0 0 1 6 0v2" />
+	{:else if name === 'book'}
+		<path
+			d="M4 6.5A2.5 2.5 0 0 1 6.5 4H12v16H6.5A2.5 2.5 0 0 1 4 17.5v-11z"
+			fill="currentColor"
+			fill-opacity="0.16"
+		/>
+		<path d="M20 6.5A2.5 2.5 0 0 0 17.5 4H12v16h5.5a2.5 2.5 0 0 0 2.5-2.5v-11z" />
+	{:else if name === 'bolt'}
+		<path d="M13 3L5 14h6l-1 7 9-11h-6l0-7z" fill="currentColor" fill-opacity="0.16" />
+	{:else if name === 'house'}
+		<path
+			d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8z"
+			fill="currentColor"
+			fill-opacity="0.16"
+		/>
+		<path d="M9.5 20.5v-6h5v6" />
+	{:else if name === 'plus'}
+		<path d="M12 5v14M5 12h14" />
+	{:else if name === 'more'}
+		<circle cx="12" cy="5" r="1" fill="currentColor" />
+		<circle cx="12" cy="12" r="1" fill="currentColor" />
+		<circle cx="12" cy="19" r="1" fill="currentColor" />
+	{:else if name === 'pencil'}
+		<path
+			d="M4 20l1-4.5L16 4.5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"
+			fill="currentColor"
+			fill-opacity="0.14"
+		/>
+		<path d="M14 6.5l3.5 3.5" />
+	{:else if name === 'trash'}
+		<path d="M4 7h16M10 11v6M14 11v6" />
+		<path
+			d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"
+			fill="currentColor"
+			fill-opacity="0.12"
+		/>
+		<path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
 	{:else}
 		<path
 			d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z"
