@@ -98,7 +98,9 @@
 			onedit={() => clearError('password')}
 		/>
 
-		<button type="submit" disabled={sending}>{isLogin ? 'Log in' : 'Create account'}</button>
+		<button class="button" type="submit" disabled={sending}>
+			{isLogin ? 'Log in' : 'Create account'}
+		</button>
 	</form>
 
 	<p class="switch">
@@ -160,29 +162,6 @@
 		font-size: 0.875rem;
 		font-weight: 500;
 		line-height: 20px;
-	}
-
-	button {
-		min-height: 44px;
-		padding: 10px 16px;
-		border: 0;
-		border-radius: var(--radius-control);
-		background: linear-gradient(180deg, var(--color-accent-top), var(--color-accent));
-		box-shadow: var(--shadow-button);
-		color: #fff;
-		font-size: 0.9375rem;
-		font-weight: 600;
-		line-height: 22px;
-		cursor: pointer;
-	}
-
-	button:hover {
-		background: linear-gradient(180deg, var(--color-accent), var(--color-accent-hover));
-	}
-
-	button:disabled {
-		opacity: 0.65;
-		cursor: progress;
 	}
 
 	.switch {
