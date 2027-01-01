@@ -216,19 +216,19 @@ _Pending: the host is an open question in the [PRD](docs/PRD.md#open-questions);
 
 #### Prerequisites
 
-- Python and pip (backend)
+- Python 3.12 or newer and pip (backend); CI uses Python 3.13
 - Node.js 22.17 or newer and npm (frontend); CI uses Node.js 24
-- PostgreSQL (local install or a container)
+- PostgreSQL (local install or a container); CI uses PostgreSQL 17
 
-Frontend package versions are pinned in `frontend/package-lock.json`. Backend versions are pinned when [#1](../../issues/1) is merged.
+Frontend package versions are pinned in `frontend/package-lock.json`. Backend versions are pinned in `backend/requirements.txt` and `backend/requirements-dev.txt`.
 
 #### Environment variables
 
-_Pending: `.env.example` is created by [#1](../../issues/1)._ Once it exists, copy it to `.env` and fill in the values. Never commit `.env`. The variables below are what the PRD requires; the final names are set in `.env.example`.
+The backend reads `backend/.env`, copied from `backend/.env.example`. Variables set in the environment take precedence. Never commit `.env`. Rows without a variable name are _pending_: the linked issue adds the variable here and to `.env.example`.
 
 | Purpose | Needed by |
 | --- | --- |
-| PostgreSQL connection string | Backend ([#1](../../issues/1), [#17](../../issues/17)) |
+| PostgreSQL connection string: `DATABASE_URL`, required | Backend ([#1](../../issues/1), [#17](../../issues/17)) |
 | Session lifetime and cookie settings | Login ([#3](../../issues/3)) |
 | Allowed frontend origin, for rejecting cross-origin state-changing requests | Login ([#3](../../issues/3)) |
 | API base URL used by the frontend: `VITE_API_BASE_URL`, optional, defaults to `/api` (see `frontend/.env.example`) | Frontend ([#2](../../issues/2)) |
@@ -239,7 +239,45 @@ _Pending: `.env.example` is created by [#1](../../issues/1)._ Once it exists, co
 
 **Database and backend**
 
-_Pending: added by [#1](../../issues/1) (backend) and [#17](../../issues/17) (migrations)._ The steps will cover creating the database, running the migrations, installing the backend dependencies, starting the API and running its tests.
+Start PostgreSQL with a database named `todo`. With Docker:
+
+```bash
+docker run --name warmup-db -e POSTGRES_PASSWORD=change-me -e POSTGRES_DB=todo -p 5432:5432 -d postgres:17
+```
+
+Create a virtual environment:
+
+```bash
+cd backend
+python -m venv .venv
+```
+
+Activate it with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\Activate.ps1` in Windows PowerShell. Then install the dependencies and create your `.env`:
+
+```bash
+pip install -r requirements-dev.txt
+cp .env.example .env
+```
+
+The values in `.env.example` match the Docker command above. Change `DATABASE_URL` if your database is different.
+
+Start the API:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Check that <http://localhost:8000/api/health> returns `{"status":"ok"}`. The interactive API docs are at <http://localhost:8000/docs>.
+
+_Pending: [#17](../../issues/17) adds the migration step._
+
+Before opening a pull request, run the checks from `backend/`. The tests need the database to be running:
+
+```bash
+ruff check .
+mypy .
+pytest
+```
 
 **Frontend**
 
