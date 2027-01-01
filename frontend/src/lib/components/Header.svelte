@@ -1,9 +1,11 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { APP_NAME } from '#lib/brand.ts';
+	import Logo from './Logo.svelte';
 
 	interface Props {
-		/** Shown at the end of the header. The logout button goes here. */
+		/** Shown at the end of the header. */
 		actions?: Snippet;
 	}
 
@@ -11,48 +13,34 @@
 </script>
 
 <header>
-	<div class="bar">
-		<a class="name" href={resolve('/')}>Warm-Up</a>
-		{#if actions}
-			<div class="actions">{@render actions()}</div>
-		{/if}
-	</div>
+	<a href={resolve('/(app)/lists')}>
+		<Logo />
+		{APP_NAME}
+	</a>
+	{@render actions?.()}
 </header>
 
 <style>
 	header {
-		background: var(--color-surface);
-		border-bottom: 1px solid var(--color-line);
-	}
-
-	.bar {
+		position: relative;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
-		max-width: calc(var(--content-width) + 2 * var(--gutter));
-		min-height: 3.5rem;
-		margin-inline: auto;
-		padding-inline: var(--gutter);
+		gap: 12px;
+		padding: 8px var(--gutter);
+		border-bottom: 1px solid var(--color-line);
+		background: var(--color-sidebar);
 	}
 
-	.name {
+	a {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
-		color: var(--color-accent);
-		font-size: 1.25rem;
-		font-weight: 750;
-		letter-spacing: -0.01em;
+		gap: 10px;
+		min-height: 44px;
+		color: var(--color-text);
+		font-weight: 600;
+		line-height: 22px;
+		letter-spacing: -0.1px;
 		text-decoration: none;
-	}
-
-	.name:hover {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.actions {
-		flex: none;
 	}
 </style>
