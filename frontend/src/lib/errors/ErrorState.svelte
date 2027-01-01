@@ -5,9 +5,9 @@
 	import { page } from '$app/state';
 	import { APP_NAME, pageTitle } from '#lib/brand.ts';
 	import Logo from '#lib/components/Logo.svelte';
-	// Inlined, because this one has to show when nothing can be downloaded.
+	// Inlined, because these have to show when nothing can be downloaded.
 	import checkbox from '#lib/assets/checkbox-character.webp?inline';
-	import pencil from '#lib/assets/pencil-character.webp';
+	import pencil from '#lib/assets/pencil-character.webp?inline';
 	import stickyNote from '#lib/assets/sticky-note-character.webp';
 	import type { ErrorPage } from './error-page.ts';
 

@@ -12,6 +12,7 @@
 	let { actions }: Props = $props();
 </script>
 
+<!-- From 900px wide, the sidebar takes its place. -->
 <header>
 	<a href={resolve('/(app)/lists')}>
 		<Logo />
@@ -30,6 +31,12 @@
 		padding: 8px var(--gutter);
 		border-bottom: 1px solid var(--color-line);
 		background: var(--color-sidebar);
+	}
+
+	@media (min-width: 900px) {
+		header {
+			display: none;
+		}
 	}
 
 	a {
