@@ -1,4 +1,5 @@
 import { ApiError, request } from '#lib/api/client.ts';
+import { setCurrentUser, type User } from './session.ts';
 
 export type AuthMode = 'login' | 'signup';
 export type AuthField = 'email' | 'password';
@@ -31,7 +32,9 @@ export async function authenticate(
 	if (errors.email || errors.password) return errors;
 
 	try {
-		await request('POST', `/auth/${mode}`, { email: trimmedEmail, password });
+		setCurrentUser(
+			await request<User>('POST', `/auth/${mode}`, { email: trimmedEmail, password })
+		);
 		return null;
 	} catch (error) {
 		if (error instanceof ApiError) return toAuthErrors(mode, error);
@@ -41,6 +44,7 @@ export async function authenticate(
 
 export async function logOut(): Promise<void> {
 	await request('POST', '/auth/logout');
+	setCurrentUser(null);
 }
 
 function toAuthErrors(mode: AuthMode, error: ApiError): AuthErrors {

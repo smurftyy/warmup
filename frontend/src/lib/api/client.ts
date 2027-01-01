@@ -16,6 +16,16 @@ export class ApiError extends Error {
 	}
 }
 
+/** Here a 401 is an answer (wrong password, nobody signed in), not a session that ended. */
+const SESSION_CHECKS = ['/auth/login', '/auth/me'];
+
+let sessionExpired: (() => Promise<void>) | undefined;
+
+/** Sets what to do when a request fails because the session has ended. */
+export function onSessionExpired(handler: () => Promise<void>): void {
+	sessionExpired = handler;
+}
+
 /**
  * Sends a request with the session cookie and returns the parsed JSON body, or
  * undefined for a 204. `path` is relative to the API base URL, e.g. `/auth/login`.
@@ -34,7 +44,10 @@ export async function request<T = void>(method: Method, path: string, body?: unk
 		throw new ApiError(0, 'Could not reach the server. Check your connection and try again.');
 	}
 
-	if (!response.ok) throw await toApiError(response);
+	if (!response.ok) {
+		if (response.status === 401 && !SESSION_CHECKS.includes(path)) await sessionExpired?.();
+		throw await toApiError(response);
+	}
 	if (response.status === 204) return undefined as T;
 
 	try {

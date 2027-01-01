@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError, request } from './client';
+import { ApiError, onSessionExpired, request } from './client';
 
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -100,5 +100,32 @@ describe('errors', () => {
 	it('reports a successful response that is not JSON', async () => {
 		fetchMock.mockResolvedValue(new Response('<!doctype html>', { status: 200 }));
 		expect((await failure()).message).toBe('The server sent a response the app could not read.');
+	});
+});
+
+describe('onSessionExpired', () => {
+	const expired = vi.fn(() => Promise.resolve());
+
+	beforeEach(() => {
+		expired.mockClear();
+		onSessionExpired(expired);
+	});
+
+	it('runs before a 401 from any other request is thrown', async () => {
+		respond(401, { detail: 'Not logged in' });
+		await expect(request('GET', '/lists')).rejects.toMatchObject({ status: 401 });
+		expect(expired).toHaveBeenCalledOnce();
+	});
+
+	it.each(['/auth/login', '/auth/me'])('ignores a 401 from %s', async (path) => {
+		respond(401, { detail: 'No' });
+		await expect(request('POST', path)).rejects.toMatchObject({ status: 401 });
+		expect(expired).not.toHaveBeenCalled();
+	});
+
+	it('ignores other errors', async () => {
+		respond(404, { detail: 'Not found' });
+		await expect(request('GET', '/lists/1')).rejects.toMatchObject({ status: 404 });
+		expect(expired).not.toHaveBeenCalled();
 	});
 });
