@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Something went wrong</title>
+		<!-- Shown when the app cannot start, so nothing here depends on other files. -->
+		<style>
+			body {
+				display: grid;
+				box-sizing: border-box;
+				min-height: 100vh;
+				margin: 0;
+				padding: 24px 16px;
+				background: linear-gradient(180deg, #d9eef6 0%, #eaf4f5 55%, #f8f3ec 100%);
+				color: #17262d;
+				font-family: system-ui, sans-serif;
+				text-align: center;
+				place-items: center;
+			}
+
+			h1 {
+				margin: 0 0 6px;
+				font-size: 24px;
+				line-height: 32px;
+			}
+
+			p {
+				margin: 0 0 24px;
+				color: #586871;
+				font-size: 15px;
+				line-height: 22px;
+			}
+
+			a {
+				display: inline-block;
+				padding: 11px 20px;
+				border-radius: 11px;
+				background: #0f6a73;
+				color: #fff;
+				font-size: 15px;
+				font-weight: 600;
+				line-height: 22px;
+				text-decoration: none;
+			}
+
+			a:focus-visible {
+				outline: 3px solid #0f6a73;
+				outline-offset: 2px;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>Something went wrong</h1>
+			<p>The problem is on our side. Try again in a moment.</p>
+			<a href="" data-sveltekit-reload>Try again</a>
+		</main>
+	</body>
+</html>
