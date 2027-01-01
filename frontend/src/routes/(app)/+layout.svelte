@@ -1,11 +1,16 @@
 <script lang="ts">
 	import Header from '#lib/components/Header.svelte';
+	import LogOutButton from '#lib/auth/LogOutButton.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 </script>
 
-<Header />
+<Header>
+	{#snippet actions()}
+		<LogOutButton />
+	{/snippet}
+</Header>
 
 <main>{@render children()}</main>
 
