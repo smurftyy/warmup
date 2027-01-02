@@ -193,7 +193,7 @@
 		color: var(--color-text);
 	}
 
-	@media (max-width: 899px) {
+	@media (max-width: 899px), (pointer: coarse) {
 		.edit {
 			min-height: 44px;
 		}

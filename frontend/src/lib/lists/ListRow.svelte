@@ -202,7 +202,7 @@
 		color: var(--color-danger);
 	}
 
-	@media (max-width: 899px) {
+	@media (max-width: 899px), (pointer: coarse) {
 		li {
 			padding-right: 12px;
 		}
@@ -219,21 +219,7 @@
 			min-height: 44px;
 		}
 
-		@supports (position-area: bottom) {
-			.menu {
-				margin-right: 8px;
-			}
-		}
-	}
-
-	/* On phones the whole row opens the list. */
-	@media (max-width: 599px) {
-		.open,
-		.no-menu,
-		.renaming .tile {
-			display: none;
-		}
-
+		/* The whole row opens the list, apart from the buttons on top. */
 		.name::after {
 			position: absolute;
 			inset: 0;
@@ -241,12 +227,27 @@
 			content: '';
 		}
 
-		.name:hover {
-			text-decoration: none;
+		.more,
+		.open {
+			position: relative;
 		}
 
-		.more {
-			position: relative;
+		@supports (position-area: bottom) {
+			.menu {
+				margin-right: 8px;
+			}
+		}
+	}
+
+	@media (max-width: 599px) {
+		.open,
+		.no-menu,
+		.renaming .tile {
+			display: none;
+		}
+
+		.name:hover {
+			text-decoration: none;
 		}
 	}
 </style>
