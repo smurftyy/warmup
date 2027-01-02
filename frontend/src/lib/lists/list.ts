@@ -8,16 +8,31 @@ export interface List {
 	open_count: number;
 }
 
-const MAX_NAME_LENGTH = 100;
+/** One thing to do in a list. */
+export interface Item {
+	id: string;
+	list_id: string;
+	text: string;
+	is_done: boolean;
+	due_date: string | null;
+	position: number;
+}
 
 /** The message to show for a list name, or undefined when the name is fine. */
 export function nameError(name: string): string | undefined {
-	const trimmed = name.trim();
-	if (!trimmed) return 'Enter a name for the list.';
+	return textError(name, 100, 'Enter a name for the list.');
+}
+
+/** The message to show for an item's text, or undefined when the text is fine. */
+export function itemError(text: string): string | undefined {
+	return textError(text, 500, 'Enter something to do.');
+}
+
+function textError(text: string, max: number, whenEmpty: string): string | undefined {
+	const trimmed = text.trim();
+	if (!trimmed) return whenEmpty;
 	// Counts an emoji as one character, like the database does.
-	if ([...trimmed].length > MAX_NAME_LENGTH) {
-		return `Use ${MAX_NAME_LENGTH} characters or fewer.`;
-	}
+	if ([...trimmed].length > max) return `Use ${max} characters or fewer.`;
 }
 
 export function itemsLeft(count: number): string {
@@ -41,6 +56,14 @@ export function groupLists(lists: List[]): { title: string; lists: List[] }[] {
 		{ title: 'To do', lists: lists.filter((list) => list.open_count > 0) },
 		{ title: 'All clear', lists: lists.filter((list) => list.open_count === 0) }
 	].filter((group) => group.lists.length > 0);
+}
+
+/** Splits items into the two groups on the list page. Keeps their order. */
+export function groupItems(items: Item[]): { todo: Item[]; completed: Item[] } {
+	return {
+		todo: items.filter((item) => !item.is_done),
+		completed: items.filter((item) => item.is_done)
+	};
 }
 
 export type TileColour = 'teal' | 'lavender' | 'amber' | 'rose';
