@@ -17,12 +17,25 @@
 	--color-accent-tint: #e3f2f3;
 	--color-accent-line: #c5e3e6;
 
+	/* Main buttons and ticked boxes. They stay deep in the dark theme, where the accent is light. */
+	--color-button-top: #147a84;
+	--color-button: #0f6a73;
+	--color-button-hover: #0b5860;
+	--color-on-button: #ffffff;
+
 	--color-danger: #b3261e;
 	--color-danger-top: #c03a31;
+	--color-danger-button: #b3261e;
 	--color-danger-tint: #ffedea;
 	--color-danger-line: #f3c9c4;
 
 	--color-placeholder: #e9eef0;
+	--color-hover: rgb(23 38 45 / 0.05);
+	--color-backdrop: rgb(23 38 45 / 0.38);
+	--color-logo: rgb(88 104 113 / 0.25);
+
+	--focus-ring: 3px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+	--focus-ring-danger: 3px solid color-mix(in srgb, var(--color-danger) 30%, transparent);
 
 	--amber: #b46917;
 	--amber-tint: #fff1df;
@@ -42,6 +55,7 @@
 	--radius-card: 14px;
 
 	--shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 2px 6px rgb(15 106 115 / 0.18);
+	--shadow-button-danger: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 2px 6px rgb(179 38 30 / 0.18);
 	--shadow-soft: 0 1px 2px rgb(23 38 45 / 0.05);
 	--shadow-card: 0 1px 3px rgb(23 38 45 / 0.04);
 	--shadow-dialog: 0 12px 32px rgb(23 38 45 / 0.14);
@@ -52,6 +66,56 @@
 	--gutter: clamp(1rem, 4vw, 2rem);
 
 	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	--color-page: #12191d;
+	--color-surface: #1a2429;
+	--color-sidebar: #0e1417;
+	--color-text: #e9f0f2;
+	--color-text-muted: #a3b4bb;
+	--color-line: #2a383f;
+	--color-field-line: #52666f;
+	--color-checkbox-line: #82959e;
+
+	--color-accent: #6fc9d1;
+	--color-accent-top: #86d6dd;
+	--color-accent-hover: #93dce2;
+	--color-accent-tint: #16363b;
+	--color-accent-line: #245056;
+	--color-button-top: #19828d;
+	--color-button: #14727c;
+	--color-button-hover: #19828d;
+
+	--color-danger: #ffa198;
+	--color-danger-top: #c8423a;
+	--color-danger-button: #b2342c;
+	--color-danger-tint: #3b2020;
+	--color-danger-line: #613330;
+	--color-placeholder: #27343a;
+	--color-hover: rgb(255 255 255 / 0.06);
+	--color-backdrop: rgb(4 8 10 / 0.66);
+	--color-logo: rgb(163 180 187 / 0.35);
+
+	--amber: #f0b26a;
+	--amber-tint: #35281a;
+	--amber-line: #544026;
+	--lavender: #bab3f5;
+	--lavender-tint: #282642;
+	--lavender-line: #413d68;
+	--rose: #f5a3b8;
+	--rose-tint: #3a222b;
+	--rose-line: #5c3441;
+
+	--hero-background: linear-gradient(180deg, #17323a 0%, #1b2c33 55%, #2b2a2b 100%);
+
+	--shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 2px 6px rgb(0 0 0 / 0.35);
+	--shadow-button-danger: var(--shadow-button);
+	--shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3);
+	--shadow-card: 0 1px 3px rgb(0 0 0 / 0.3);
+	--shadow-dialog: 0 16px 40px rgb(0 0 0 / 0.55);
+
+	color-scheme: dark;
 }
 
 *,
@@ -116,9 +180,9 @@ textarea {
 	padding: 10px 20px;
 	border: 0;
 	border-radius: var(--radius-control);
-	background: linear-gradient(180deg, var(--color-accent-top), var(--color-accent));
+	background: linear-gradient(180deg, var(--color-button-top), var(--color-button));
 	box-shadow: var(--shadow-button);
-	color: #fff;
+	color: var(--color-on-button);
 	font-size: 0.9375rem;
 	font-weight: 600;
 	line-height: 22px;
@@ -128,7 +192,7 @@ textarea {
 }
 
 .button:hover {
-	background: linear-gradient(180deg, var(--color-accent), var(--color-accent-hover));
+	background: linear-gradient(180deg, var(--color-button), var(--color-button-hover));
 }
 
 .button:disabled {
@@ -148,14 +212,12 @@ textarea {
 }
 
 .button.danger {
-	background: linear-gradient(180deg, var(--color-danger-top), var(--color-danger));
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.22),
-		0 2px 6px rgb(179 38 30 / 0.18);
+	background: linear-gradient(180deg, var(--color-danger-top), var(--color-danger-button));
+	box-shadow: var(--shadow-button-danger);
 }
 
 .button.danger:hover {
-	background: var(--color-danger);
+	background: var(--color-danger-button);
 }
 
 .button.small {

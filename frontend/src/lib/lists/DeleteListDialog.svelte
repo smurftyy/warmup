@@ -80,7 +80,7 @@
 	}
 
 	dialog::backdrop {
-		background: rgb(23 38 45 / 0.38);
+		background: var(--color-backdrop);
 	}
 
 	.tile {

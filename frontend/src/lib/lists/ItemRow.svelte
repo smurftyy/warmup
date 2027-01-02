@@ -137,12 +137,12 @@
 	}
 
 	input:checked {
-		border-color: var(--color-accent);
-		background: linear-gradient(180deg, var(--color-accent-top), var(--color-accent));
+		border-color: var(--color-button);
+		background: linear-gradient(180deg, var(--color-button-top), var(--color-button));
 	}
 
 	.tick {
-		color: #fff;
+		color: var(--color-on-button);
 		pointer-events: none;
 	}
 

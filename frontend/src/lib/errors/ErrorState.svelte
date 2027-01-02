@@ -5,11 +5,17 @@
 	import { page } from '$app/state';
 	import { APP_NAME, pageTitle } from '#lib/brand.ts';
 	import Logo from '#lib/components/Logo.svelte';
+	import ThemeButton from '#lib/components/ThemeButton.svelte';
+	import { theme } from '#lib/theme.svelte.ts';
 	// Inlined, because these have to show when nothing can be downloaded.
 	import unplugged from '#lib/assets/checkbox-unplugged.svg?inline';
+	import unpluggedDark from '#lib/assets/checkbox-unplugged-dark.svg?inline';
 	import pencil from '#lib/assets/pencil-character.webp?inline';
+	import pencilDark from '#lib/assets/pencil-character-dark.svg?inline';
 	import stickyNote from '#lib/assets/sticky-note-character.webp';
+	import stickyNoteDark from '#lib/assets/sticky-note-character-dark.svg';
 	import searching from '#lib/assets/sticky-note-searching.svg';
+	import searchingDark from '#lib/assets/sticky-note-searching-dark.svg';
 	import type { ErrorPage } from './error-page.ts';
 
 	interface Props {
@@ -21,28 +27,28 @@
 
 	const content = {
 		'page-not-found': {
-			image: stickyNote,
+			images: [stickyNote, stickyNoteDark],
 			heading: 'We can’t find that page',
 			text: 'The link may be old, or the address may have a typo.'
 		},
 		unexpected: {
-			image: pencil,
+			images: [pencil, pencilDark],
 			heading: 'Something went wrong',
 			text: 'The problem is on our side. Try again in a moment.'
 		},
 		unreachable: {
-			image: unplugged,
+			images: [unplugged, unpluggedDark],
 			heading: 'We can’t reach the server',
 			text: 'Check your connection, then try again.'
 		},
 		'list-not-found': {
-			image: searching,
+			images: [searching, searchingDark],
 			heading: 'We can’t find that list',
 			text: 'It may have been deleted, or you may not have access to it.'
 		}
 	};
 
-	const { image, heading, text } = $derived(content[kind]);
+	const { images, heading, text } = $derived(content[kind]);
 
 	let headingElement: HTMLHeadingElement;
 	let retrying = $state(false);
@@ -72,10 +78,11 @@
 <div class={kind === 'list-not-found' ? 'card' : 'screen'}>
 	{#if kind !== 'list-not-found'}
 		<div class="brand"><Logo />{APP_NAME}</div>
+		<ThemeButton place="corner" />
 	{/if}
 
 	<div class="message">
-		<img src={image} alt="" />
+		<img src={theme.pick(images[0], images[1])} alt="" />
 		<h1 tabindex="-1" bind:this={headingElement}>{heading}</h1>
 		<p>{text}</p>
 		<div class="actions">

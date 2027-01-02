@@ -4,6 +4,32 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<!-- The colour of the browser's own bars, for each theme. -->
+		<meta name="theme-color" content="#f5f8f9" data-light="#f5f8f9" data-dark="#0e1417" />
+		<!-- Sets the theme before anything is drawn. lib/theme.svelte.ts takes over from here. -->
+		<script>
+			(() => {
+				let theme;
+				try {
+					theme = localStorage.getItem('theme');
+				} catch {
+					// Storage is blocked.
+				}
+				if (theme !== 'light' && theme !== 'dark') {
+					theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				}
+				document.documentElement.dataset.theme = theme;
+				const bars = document.querySelector('meta[name="theme-color"]');
+				bars.content = bars.dataset[theme];
+			})();
+		</script>
+		<style>
+			/* The app's styles load later, and the page would be white until then. */
+			[data-theme='dark'] {
+				background: #12191d;
+				color-scheme: dark;
+			}
+		</style>
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		%sveltekit.head%
 	</head>

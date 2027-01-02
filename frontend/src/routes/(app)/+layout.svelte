@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import Header from '#lib/components/Header.svelte';
+	import ThemeButton from '#lib/components/ThemeButton.svelte';
 	import LogOutButton from '#lib/auth/LogOutButton.svelte';
 	import { Lists, setLists } from '#lib/lists/lists.svelte.ts';
 	import Sidebar from '#lib/lists/Sidebar.svelte';
@@ -18,6 +19,7 @@
 	{#if !fullScreen}
 		<Header>
 			{#snippet actions()}
+				<ThemeButton place="bar" />
 				<LogOutButton />
 			{/snippet}
 		</Header>
