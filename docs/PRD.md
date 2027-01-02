@@ -131,7 +131,7 @@ Five tables cover the core app and list sharing. Deleting a list also deletes it
 CREATE TABLE users (
 id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
 email text NOT NULL UNIQUE CHECK (email = lower(email)),
-password_hash text NOT NULL,
+password_hash text,
 created_at timestamptz NOT NULL DEFAULT now()
 );
 
@@ -173,6 +173,7 @@ CREATE INDEX ON list_shares (user_id);
 ```
 
 - **Emails:** the API must lowercase an email before saving it or looking it up.
+- **Accounts without a password:** `password_hash` is null for a user who has only signed in with Google ([#24]). Password login must treat these accounts like a wrong password.
 - **Sessions:** the cookie holds a random token, and the database stores only its hash.
 - **Open-item count:** calculate it when lists are read; do not store it.
 - **Item order:** sort by position, then created_at. A new item gets the highest position in its list plus one.

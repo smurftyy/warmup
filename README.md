@@ -261,6 +261,12 @@ cp .env.example .env
 
 The values in `.env.example` match the Docker command above. Change `DATABASE_URL` if your database is different.
 
+Create the database tables. Run this again whenever you pull new migrations:
+
+```bash
+alembic upgrade head
+```
+
 Start the API:
 
 ```bash
@@ -269,15 +275,21 @@ uvicorn app.main:app --reload
 
 Check that <http://localhost:8000/api/health> returns `{"status":"ok"}`. The interactive API docs are at <http://localhost:8000/docs>.
 
-_Pending: [#17](../../issues/17) adds the migration step._
-
-Before opening a pull request, run the checks from `backend/`. The tests need the database to be running:
+Before opening a pull request, run the checks from `backend/`. The tests need the database to be running with its migrations applied, and they undo their own changes:
 
 ```bash
 ruff check .
 mypy .
 pytest
 ```
+
+To change the tables, edit `backend/app/models.py`, then create a migration and check the generated file before you run it:
+
+```bash
+alembic revision --autogenerate -m "Describe the change"
+```
+
+Autogenerate does not pick up changes to check constraints, so add those by hand.
 
 **Frontend**
 
