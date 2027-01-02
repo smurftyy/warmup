@@ -21,7 +21,9 @@ engine = create_engine(
     to_sqlalchemy_url(get_settings().database_url.get_secret_value()),
     pool_pre_ping=True,
 )
-SessionLocal = sessionmaker(engine)
+# Keep saved objects usable after a commit. Reading them again to build the response would fail
+# if another request had just deleted them.
+SessionLocal = sessionmaker(engine, expire_on_commit=False)
 
 
 def get_db() -> Iterator[Session]:

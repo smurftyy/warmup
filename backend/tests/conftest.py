@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -26,3 +27,22 @@ def client(db: Session) -> Iterator[TestClient]:
     with TestClient(app, base_url="https://testserver") as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+
+def sign_up(client: TestClient) -> UUID:
+    body = {"email": f"{uuid4()}@example.com", "password": "correct horse"}
+    return UUID(client.post("/api/auth/signup", json=body).json()["id"])
+
+
+@pytest.fixture
+def ada(client: TestClient) -> TestClient:
+    sign_up(client)
+    return client
+
+
+@pytest.fixture
+def bob(client: TestClient) -> Iterator[TestClient]:
+    """A second browser, logged in to another account."""
+    with TestClient(app, base_url="https://testserver") as other:
+        sign_up(other)
+        yield other

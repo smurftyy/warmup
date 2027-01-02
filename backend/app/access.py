@@ -78,19 +78,33 @@ def get_list_access(list_id: str, db: DbSession, user: CurrentUser) -> ListAcces
     return _to_access(user, *row)
 
 
-def get_owned_list(access: Annotated[ListAccess, Depends(get_list_access)]) -> ListAccess:
+def lock_list(db: DbSession, list_id: UUID) -> None:
+    """Make other changes that lock this list wait until this one commits."""
+    locked = db.scalar(select(TodoList.id).where(TodoList.id == list_id).with_for_update())
+    if locked is None:  # Deleted since the access check.
+        raise _not_found("list")
+
+
+def get_owned_list(
+    access: Annotated[ListAccess, Depends(get_list_access)], db: DbSession
+) -> ListAccess:
+    """Load a list to rename or delete it."""
     if access.role is not Role.OWNER:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Only the list's owner can do this.")
+    lock_list(db, access.todo_list.id)
     return access
 
 
 def get_item(item_id: str, db: DbSession, user: CurrentUser) -> Item:
+    """Load an item to change it. The lock makes an edit during a delete a 404, not a crash."""
     accessible = _accessible_lists(user).with_only_columns(literal(1))
     item = db.scalar(
-        select(Item).where(
+        select(Item)
+        .where(
             Item.id == _parse_id(item_id, "item"),
             accessible.where(TodoList.id == Item.list_id).correlate(Item).exists(),
         )
+        .with_for_update()
     )
     if item is None:
         raise _not_found("item")

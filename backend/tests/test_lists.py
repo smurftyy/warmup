@@ -1,37 +1,16 @@
-from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
-from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.access import get_item
 from app.main import app
-from app.models import Item, ListShare, TodoList, User
+from app.models import Item, ListShare, TodoList
+from tests.conftest import sign_up
 
 NOT_FOUND = {"detail": "This list could not be found."}
-
-
-def sign_up(client: TestClient) -> UUID:
-    body = {"email": f"{uuid4()}@example.com", "password": "correct horse"}
-    return UUID(client.post("/api/auth/signup", json=body).json()["id"])
-
-
-@pytest.fixture
-def ada(client: TestClient) -> TestClient:
-    sign_up(client)
-    return client
-
-
-@pytest.fixture
-def bob(client: TestClient) -> Iterator[TestClient]:
-    """A second browser, logged in to another account."""
-    with TestClient(app, base_url="https://testserver") as other:
-        sign_up(other)
-        yield other
 
 
 def create(client: TestClient, name: str = "Groceries") -> str:
@@ -51,10 +30,6 @@ def share_with(db: Session, list_id: str, client: TestClient) -> None:
     user_id = UUID(client.get("/api/auth/me").json()["id"])
     db.add(ListShare(list_id=UUID(list_id), user_id=user_id))
     db.flush()
-
-
-def user_of(db: Session, client: TestClient) -> User:
-    return db.get_one(User, UUID(client.get("/api/auth/me").json()["id"]))
 
 
 # Endpoints
@@ -246,21 +221,3 @@ def test_sharing_with_several_people_does_not_repeat_the_list(
         share_with(db, list_id, carol)
         for person in (ada, bob, carol):
             assert len(person.get("/api/lists").json()) == 1
-
-
-def test_item_access_follows_its_list(ada: TestClient, bob: TestClient, db: Session) -> None:
-    """The item endpoints (#8) use this check, so it is tested directly until they exist."""
-    list_id = create(ada)
-    create(bob)
-    item = Item(text="Milk")
-    add_items(db, list_id, item)
-    owner, stranger = user_of(db, ada), user_of(db, bob)
-
-    assert get_item(str(item.id), db, owner) is item
-    for user, item_id in ((stranger, str(item.id)), (owner, str(uuid4())), (owner, "not-an-id")):
-        with pytest.raises(HTTPException) as error:
-            get_item(item_id, db, user)
-        assert error.value.status_code == 404
-
-    share_with(db, list_id, bob)
-    assert get_item(str(item.id), db, stranger) is item
