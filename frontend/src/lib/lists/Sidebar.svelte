@@ -6,6 +6,7 @@
 	import type { User } from '#lib/auth/session.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import Logo from '#lib/components/Logo.svelte';
+	import ThemeButton from '#lib/components/ThemeButton.svelte';
 	import { totalOpen } from './list.ts';
 	import { getLists } from './lists.svelte.ts';
 	import ListTile from './ListTile.svelte';
@@ -96,6 +97,7 @@
 	<div class="account">
 		<span class="avatar" aria-hidden="true">{user.email.charAt(0).toUpperCase()}</span>
 		<span class="email" title={user.email}>{user.email}</span>
+		<ThemeButton place="sidebar" />
 		<LogOutButton iconOnly />
 	</div>
 </aside>
@@ -157,7 +159,7 @@
 	}
 
 	a.item:hover {
-		background: rgb(23 38 45 / 0.04);
+		background: var(--color-hover);
 	}
 
 	/* Inside the item, because the scrolling part would cut off a ring around it. */

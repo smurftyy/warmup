@@ -17,7 +17,9 @@
 		| 'add'
 		| 'check'
 		| 'back'
-		| 'down';
+		| 'down'
+		| 'moon'
+		| 'sun';
 </script>
 
 <script lang="ts">
@@ -102,6 +104,17 @@
 		<path d="M15 18l-6-6 6-6" stroke-width="2" />
 	{:else if name === 'down'}
 		<path d="M6 9l6 6 6-6" stroke-width="2" />
+	{:else if name === 'moon'}
+		<path
+			d="M20 14.5A8.5 8.5 0 1 1 9.5 4a9 9 0 0 0 10.5 10.5z"
+			fill="currentColor"
+			fill-opacity="0.14"
+		/>
+	{:else if name === 'sun'}
+		<circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.14" />
+		<path
+			d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"
+		/>
 	{:else}
 		<path
 			d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z"
