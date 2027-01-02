@@ -3,7 +3,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.origins import reject_cross_origin
-from app.routers import auth, health
+from app.routers import auth, health, lists
 
 app = FastAPI(title="Warm-Up API")
 
@@ -18,5 +18,6 @@ def validation_error(request: Request, error: RequestValidationError) -> JSONRes
 api = APIRouter(prefix="/api", dependencies=[Depends(reject_cross_origin)])
 api.include_router(health.router)
 api.include_router(auth.router)
+api.include_router(lists.router)
 
 app.include_router(api)

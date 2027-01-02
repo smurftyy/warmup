@@ -238,6 +238,18 @@ The three shares endpoints belong to SHARE-1, the lowest-priority extra, so buil
 
 Each endpoint returns the object itself, without the outer key. role is owner or collaborator, so the frontend knows which buttons to show.
 
+`GET /api/lists` returns an array of list objects, oldest first. `GET /api/lists/{list_id}` returns one list object with an extra `items` array, already in display order:
+
+```json
+{
+  "id": "uuid", "name": "Groceries", "role": "owner", "open_count": 1,
+  "items": [
+    { "id": "uuid", "list_id": "uuid", "text": "Milk", "is_done": false, "due_date": "2026-12-31", "position": 0 },
+    { "id": "uuid", "list_id": "uuid", "text": "Bread", "is_done": true, "due_date": null, "position": 1 }
+  ]
+}
+```
+
 ### Errors
 
 | Status | Meaning                                                                                                                              |
