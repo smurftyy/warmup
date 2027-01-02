@@ -108,10 +108,6 @@
 
 	.card {
 		padding: clamp(40px, 10vw, 100px) 16px;
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-card);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-card);
 	}
 
 	.brand {

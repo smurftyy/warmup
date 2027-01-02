@@ -5,15 +5,17 @@
 	interface Props {
 		/** The list's name. It decides the icon and the colour. */
 		name: string;
-		small?: boolean;
+		size?: 'small' | 'medium' | 'large';
 	}
 
-	let { name, small = false }: Props = $props();
+	let { name, size = 'medium' }: Props = $props();
+
+	const ICON_SIZES = { small: 14, medium: 20, large: 24 };
 
 	const tile = $derived(listTile(name));
 </script>
 
-<span class={[tile.colour, { small }]}><Icon name={tile.icon} size={small ? 14 : 20} /></span>
+<span class={[tile.colour, size]}><Icon name={tile.icon} size={ICON_SIZES[size]} /></span>
 
 <style>
 	span {
@@ -30,6 +32,12 @@
 		width: 24px;
 		height: 24px;
 		border-radius: var(--radius-small);
+	}
+
+	.large {
+		width: 48px;
+		height: 48px;
+		border-radius: 12px;
 	}
 
 	.teal {

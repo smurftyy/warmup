@@ -9,6 +9,8 @@
 	--color-line: #e4eaed;
 	--color-field-line: #c5d0d5; /* inputs only: --color-line is too faint to show where a field is */
 
+	--color-checkbox-line: #82919b;
+
 	--color-accent: #0f6a73;
 	--color-accent-top: #147a84;
 	--color-accent-hover: #0b5860;
@@ -161,6 +163,56 @@ textarea {
 	padding: 6px 14px;
 	font-size: 0.875rem;
 	font-weight: 500;
+}
+
+/* The sections of a signed-in page. */
+.page {
+	display: grid;
+	gap: 28px;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.muted {
+	margin: 0;
+	color: var(--color-text-muted);
+	font-size: 0.875rem;
+	line-height: 20px;
+}
+
+/* The heading above a card of rows, with a badge for how many there are. */
+.group-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+.badge {
+	display: inline-grid;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 5px;
+	border: 1px solid var(--color-line);
+	border-radius: 10px;
+	background: var(--color-sidebar);
+	color: var(--color-text-muted);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1;
+	place-items: center;
+}
+
+.card {
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-card);
+	background: var(--color-surface);
+	box-shadow: var(--shadow-card);
+	list-style: none;
 }
 
 /* A message about something that went wrong. */

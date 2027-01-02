@@ -1,26 +1,38 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { ApiError } from '#lib/api/client.ts';
-	import { nameError } from './list.ts';
+	import Icon from '#lib/components/Icon.svelte';
 
 	interface Props {
 		label: string;
 		hideLabel?: boolean;
 		placeholder?: string;
-		/** The name to start from. */
+		icon?: 'add';
+		/** The text to start from. */
 		initial?: string;
 		submitLabel: string;
-		/** Saves the trimmed name. If it throws, the form stays open with the message. */
-		onsave: (name: string) => Promise<void>;
-		oncancel: () => void;
+		/** Stops the form from being sent, for example while the page loads. */
+		disabled?: boolean;
+		/** What the API calls this text, to find its message in an error. */
+		field: 'name' | 'text';
+		/** The message to show for the text, or undefined when it is fine. */
+		check: (text: string) => string | undefined;
+		/** Saves the trimmed text. If it throws, the form keeps the text and shows the message. */
+		onsave: (text: string) => Promise<void>;
+		/** Without this, the form stays on the page: it clears after saving, ready for the next one. */
+		oncancel?: () => void;
 	}
 
 	let {
 		label,
 		hideLabel = false,
 		placeholder,
+		icon,
 		initial = '',
 		submitLabel,
+		disabled = false,
+		field,
+		check,
 		onsave,
 		oncancel
 	}: Props = $props();
@@ -28,26 +40,29 @@
 	const id = $props.id();
 	// Only the starting value.
 	// svelte-ignore state_referenced_locally
-	let name = $state(initial);
+	let text = $state(initial);
 	let error = $state('');
 	let sending = $state(false);
-	let input: HTMLInputElement;
+	let input = $state<HTMLInputElement>();
 
-	onMount(() => input.select());
+	onMount(() => {
+		if (oncancel) input?.select();
+	});
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
-		if (sending) return;
+		if (sending || disabled) return;
 
-		error = nameError(name) ?? '';
+		error = check(text) ?? '';
 		if (!error) {
 			sending = true;
 			try {
-				await onsave(name.trim());
-				return;
+				await onsave(text.trim());
+				if (oncancel) return;
+				text = '';
 			} catch (cause) {
 				if (!(cause instanceof ApiError)) throw cause;
-				error = cause.fields.name ?? cause.message;
+				error = cause.fields[field] ?? cause.message;
 			} finally {
 				sending = false;
 			}
@@ -57,22 +72,24 @@
 	}
 
 	function cancelOnEscape(event: KeyboardEvent) {
-		if (event.key === 'Escape' && !sending) oncancel();
+		if (event.key === 'Escape' && !sending) oncancel?.();
 	}
 </script>
 
 <form novalidate onsubmit={submit}>
 	<label class={{ 'visually-hidden': hideLabel }} for={id}>{label}</label>
-	<div class="fields">
+	<div class={{ fields: true, inline: !oncancel }}>
 		<div class="control">
+			{#if icon}<span class="icon"><Icon name={icon} size={18} /></span>{/if}
 			<input
+				class={{ 'with-icon': icon }}
 				{id}
 				{placeholder}
 				type="text"
 				autocomplete="off"
 				readonly={sending}
 				bind:this={input}
-				bind:value={name}
+				bind:value={text}
 				oninput={() => (error = '')}
 				onkeydown={cancelOnEscape}
 				aria-invalid={error ? 'true' : undefined}
@@ -80,10 +97,12 @@
 			/>
 			{#if error}<p id="{id}-error" role="alert">{error}</p>{/if}
 		</div>
-		<button class="button" type="submit" disabled={sending}>{submitLabel}</button>
-		<button class="button secondary" type="button" disabled={sending} onclick={oncancel}>
-			Cancel
-		</button>
+		<button class="button" type="submit" disabled={sending || disabled}>{submitLabel}</button>
+		{#if oncancel}
+			<button class="button secondary" type="button" disabled={sending} onclick={oncancel}>
+				Cancel
+			</button>
+		{/if}
 	</div>
 </form>
 
@@ -106,9 +125,25 @@
 		gap: 10px;
 	}
 
+	.inline {
+		gap: 12px;
+	}
+
 	.control {
+		position: relative;
 		flex: 1;
 		min-width: 0;
+	}
+
+	.icon {
+		position: absolute;
+		top: 0;
+		left: 14px;
+		display: grid;
+		height: 44px;
+		color: var(--color-text-muted);
+		place-items: center;
+		pointer-events: none;
 	}
 
 	input {
@@ -121,6 +156,10 @@
 		background: var(--color-surface);
 		color: var(--color-text);
 		font-size: 1rem;
+	}
+
+	.with-icon {
+		padding-left: 42px;
 	}
 
 	input::placeholder {
@@ -157,16 +196,24 @@
 	}
 
 	@media (max-width: 599px) {
-		.fields {
+		.fields:not(.inline) {
 			flex-wrap: wrap;
+
+			.control {
+				flex: 1 0 100%;
+			}
+
+			button {
+				flex: 1;
+			}
 		}
 
-		.control {
-			flex: 1 0 100%;
-		}
+		.inline {
+			gap: 8px;
 
-		button {
-			flex: 1;
+			button {
+				padding-inline: 14px;
+			}
 		}
 	}
 </style>

@@ -48,7 +48,7 @@
 				{#each lists.all as list (list.id)}
 					{const href = $derived(resolve('/(app)/lists/[id]', { id: list.id }))}
 					<a class="item" {href} aria-current={isCurrent(href)}>
-						<ListTile name={list.name} small />
+						<ListTile name={list.name} size="small" />
 						<span class="name">{list.name}</span>
 						{#if list.open_count > 0}
 							<span class="count">{list.open_count}<span class="visually-hidden"> left</span></span>

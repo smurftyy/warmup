@@ -2,7 +2,7 @@
 	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import Icon from '#lib/components/Icon.svelte';
-	import { itemsLeft, type List } from './list.ts';
+	import { itemsLeft, nameError, type List } from './list.ts';
 	import ListTile from './ListTile.svelte';
 	import NameForm from './NameForm.svelte';
 
@@ -49,13 +49,15 @@
 			hideLabel
 			initial={list.name}
 			submitLabel="Save"
+			field="name"
+			check={nameError}
 			onsave={save}
 			oncancel={stopRenaming}
 		/>
 	{:else}
 		<div class="text">
 			<a class="name" id="list-{list.id}" {href}><span>{list.name}</span></a>
-			<p>{itemsLeft(list.open_count)}{isOwner ? '' : ', shared with you'}</p>
+			<p class="muted">{itemsLeft(list.open_count)}{isOwner ? '' : ', shared with you'}</p>
 		</div>
 		<a class="button secondary small open" {href} aria-label="Open {list.name}">Open</a>
 		{#if isOwner}
@@ -126,13 +128,6 @@
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
-	}
-
-	p {
-		margin: 0;
-		color: var(--color-text-muted);
-		font-size: 0.875rem;
-		line-height: 20px;
 	}
 
 	.more,

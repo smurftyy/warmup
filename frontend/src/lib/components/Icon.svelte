@@ -13,7 +13,11 @@
 		| 'plus'
 		| 'more'
 		| 'pencil'
-		| 'trash';
+		| 'trash'
+		| 'add'
+		| 'check'
+		| 'back'
+		| 'down';
 </script>
 
 <script lang="ts">
@@ -89,6 +93,15 @@
 			fill-opacity="0.12"
 		/>
 		<path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+	{:else if name === 'add'}
+		<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.1" />
+		<path d="M12 8v8M8 12h8" />
+	{:else if name === 'check'}
+		<path d="M6 12.5l4 4 8-9" stroke-width="3" />
+	{:else if name === 'back'}
+		<path d="M15 18l-6-6 6-6" stroke-width="2" />
+	{:else if name === 'down'}
+		<path d="M6 9l6 6 6-6" stroke-width="2" />
 	{:else}
 		<path
 			d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z"
