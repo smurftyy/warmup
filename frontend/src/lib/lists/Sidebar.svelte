@@ -18,6 +18,14 @@
 
 	const lists = getLists();
 	const withOpenItems = $derived(lists.all.filter((list) => list.open_count > 0).length);
+	// Only when the open list has items. Otherwise the card adds up all the lists.
+	const progress = $derived.by(() => {
+		const list = lists.current;
+		if (list?.id !== page.params.id) return undefined;
+		if (list?.status !== 'ready' || list.items.length === 0) return undefined;
+		const done = list.groups.completed.length;
+		return { name: list.name, done, total: list.items.length };
+	});
 	const isCurrent = (href: string) => (page.url.pathname === href ? 'page' : undefined);
 </script>
 
@@ -61,7 +69,17 @@
 		</div>
 	</nav>
 
-	{#if lists.status === 'ready' && lists.all.length > 0}
+	{#if progress}
+		<div class="left">
+			<p>
+				<span class="name">{progress.name}</span>
+				<b class="done">{progress.done} of {progress.total} done</b>
+			</p>
+			<div class="bar">
+				<div style:width="{(progress.done / progress.total) * 100}%"></div>
+			</div>
+		</div>
+	{:else if lists.status === 'ready' && lists.all.length > 0}
 		<div class="left">
 			<p>Left to do <b>{totalOpen(lists.all)}</b></p>
 			<p>
@@ -228,6 +246,25 @@
 		color: var(--color-text);
 		font-size: 0.9375rem;
 		font-weight: 600;
+	}
+
+	.left .done {
+		flex: none;
+		font-size: inherit;
+	}
+
+	.bar {
+		height: 6px;
+		margin-top: 10px;
+		overflow: hidden;
+		border-radius: 3px;
+		background: var(--color-accent-tint);
+	}
+
+	.bar div {
+		height: 100%;
+		border-radius: 3px;
+		background: var(--color-accent);
 	}
 
 	.account {
