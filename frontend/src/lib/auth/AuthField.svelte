@@ -8,6 +8,8 @@
 		label: string;
 		icon: 'mail' | 'lock';
 		value: string;
+		/** Help with what to enter. An error takes its place. */
+		hint?: string;
 		error?: string;
 		input?: HTMLInputElement;
 		/** Called each time the person edits the field. */
@@ -22,6 +24,7 @@
 		icon,
 		type,
 		value = $bindable(),
+		hint,
 		error,
 		input = $bindable(),
 		onedit,
@@ -51,7 +54,7 @@
 			}}
 			class={{ 'with-toggle': isPassword }}
 			aria-invalid={error ? 'true' : undefined}
-			aria-describedby={error ? `${name}-error` : undefined}
+			aria-describedby={error ? `${name}-error` : hint ? `${name}-hint` : undefined}
 		/>
 		{#if isPassword}
 			<button
@@ -65,6 +68,8 @@
 	</div>
 	{#if error}
 		<p id="{name}-error">{error} {@render errorAction?.()}</p>
+	{:else if hint}
+		<p class="hint" id="{name}-hint">{hint}</p>
 	{/if}
 </div>
 
@@ -154,6 +159,11 @@
 		font-size: 0.8125rem;
 		font-weight: 500;
 		line-height: 18px;
+	}
+
+	.hint {
+		color: var(--color-text-muted);
+		font-weight: 400;
 	}
 
 	@media (min-width: 900px) {

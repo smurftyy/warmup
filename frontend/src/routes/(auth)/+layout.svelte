@@ -1,13 +1,21 @@
 <script lang="ts">
-	import hero from '#lib/assets/hero-characters.webp';
+	import { page } from '$app/state';
+	import loginCharacters from '#lib/assets/hero-characters.webp';
+	import signupCharacters from '#lib/assets/sign-up-characters.svg';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	const hero = $derived(
+		page.route.id === '/(auth)/signup'
+			? { src: signupCharacters, width: 612, height: 362 }
+			: { src: loginCharacters, width: 800, height: 481 }
+	);
 </script>
 
 <div class="split">
 	<div class="hero">
-		<img src={hero} alt="" width="800" height="481" />
+		<img {...hero} alt="" />
 	</div>
 	<main>{@render children()}</main>
 </div>

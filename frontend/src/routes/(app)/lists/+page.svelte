@@ -5,7 +5,7 @@
 	import MessageCard from '#lib/components/MessageCard.svelte';
 	// Inlined, so that they also show without a connection.
 	import checkbox from '#lib/assets/checkbox-character.webp?inline';
-	import pencil from '#lib/assets/pencil-character.webp?inline';
+	import pencil from '#lib/assets/pencil-shrug.svg?inline';
 	import DeleteListDialog from '#lib/lists/DeleteListDialog.svelte';
 	import { groupLists, nameError, summary, type List } from '#lib/lists/list.ts';
 	import ListRow from '#lib/lists/ListRow.svelte';

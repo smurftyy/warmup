@@ -6,9 +6,10 @@
 	import { APP_NAME, pageTitle } from '#lib/brand.ts';
 	import Logo from '#lib/components/Logo.svelte';
 	// Inlined, because these have to show when nothing can be downloaded.
-	import checkbox from '#lib/assets/checkbox-character.webp?inline';
+	import unplugged from '#lib/assets/checkbox-unplugged.svg?inline';
 	import pencil from '#lib/assets/pencil-character.webp?inline';
 	import stickyNote from '#lib/assets/sticky-note-character.webp';
+	import searching from '#lib/assets/sticky-note-searching.svg';
 	import type { ErrorPage } from './error-page.ts';
 
 	interface Props {
@@ -30,12 +31,12 @@
 			text: 'The problem is on our side. Try again in a moment.'
 		},
 		unreachable: {
-			image: checkbox,
+			image: unplugged,
 			heading: 'We can’t reach the server',
 			text: 'Check your connection, then try again.'
 		},
 		'list-not-found': {
-			image: stickyNote,
+			image: searching,
 			heading: 'We can’t find that list',
 			text: 'It may have been deleted, or you may not have access to it.'
 		}
