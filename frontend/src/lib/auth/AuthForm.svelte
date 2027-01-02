@@ -187,7 +187,7 @@
 	/* Makes the links 44px tall to tap without moving the text around them. */
 	a::after {
 		position: absolute;
-		inset: -12px -6px;
+		inset: -14px -6px;
 		content: '';
 	}
 
@@ -197,10 +197,10 @@
 	}
 
 	.error-link::after {
-		inset: -6px -6px -20px;
+		inset: -8px -6px -22px;
 	}
 
-	@media (max-width: 899px) {
+	@media (max-width: 899px), (pointer: coarse) {
 		form {
 			gap: 20px;
 		}

@@ -83,13 +83,10 @@
 		background: rgb(23 38 45 / 0.06);
 	}
 
+	/* On its own line in the header. */
 	p {
-		position: absolute;
-		z-index: 1;
-		top: calc(100% + 8px);
-		right: var(--gutter);
-		max-width: min(340px, calc(100vw - 2 * var(--gutter)));
-		margin: 0;
+		flex: 0 0 100%;
+		margin: 0 0 8px;
 		padding: 10px 14px;
 		border-radius: var(--radius-control);
 		background: var(--color-danger-tint);
@@ -100,9 +97,18 @@
 	}
 
 	.above {
-		top: auto;
+		position: absolute;
+		z-index: 1;
 		right: 0;
 		bottom: calc(100% + 8px);
 		left: 0;
+		margin: 0;
+	}
+
+	@media (pointer: coarse) {
+		.iconOnly {
+			width: 44px;
+			min-height: 44px;
+		}
 	}
 </style>

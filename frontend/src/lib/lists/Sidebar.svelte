@@ -156,6 +156,12 @@
 		text-decoration: none;
 	}
 
+	@media (pointer: coarse) {
+		.item {
+			min-height: 44px;
+		}
+	}
+
 	a.item:hover {
 		background: rgb(23 38 45 / 0.04);
 	}

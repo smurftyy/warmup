@@ -25,9 +25,10 @@
 	header {
 		position: relative;
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: 12px;
+		gap: 8px 12px;
 		padding: 8px var(--gutter);
 		border-bottom: 1px solid var(--color-line);
 		background: var(--color-sidebar);
