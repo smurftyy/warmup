@@ -5,15 +5,40 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Something went wrong</title>
 		<!-- Shown when the app cannot start, so nothing here depends on other files. -->
+		<script>
+			try {
+				const saved = localStorage.getItem('theme');
+				if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+			} catch {
+				// Storage is blocked, so the page follows the device.
+			}
+		</script>
 		<style>
+			:root {
+				color-scheme: light dark;
+			}
+
+			:root[data-theme='light'] {
+				color-scheme: light;
+			}
+
+			:root[data-theme='dark'] {
+				color-scheme: dark;
+			}
+
 			body {
 				display: grid;
 				box-sizing: border-box;
 				min-height: 100vh;
 				margin: 0;
 				padding: 24px 16px;
-				background: linear-gradient(180deg, #d9eef6 0%, #eaf4f5 55%, #f8f3ec 100%);
-				color: #17262d;
+				background: linear-gradient(
+					180deg,
+					light-dark(#d9eef6, #17323a) 0%,
+					light-dark(#eaf4f5, #1b2c33) 55%,
+					light-dark(#f8f3ec, #2b2a2b) 100%
+				);
+				color: light-dark(#17262d, #e9f0f2);
 				font-family: system-ui, sans-serif;
 				text-align: center;
 				place-items: center;
@@ -27,7 +52,7 @@
 
 			p {
 				margin: 0 0 24px;
-				color: #586871;
+				color: light-dark(#586871, #a3b4bb);
 				font-size: 15px;
 				line-height: 22px;
 			}
@@ -36,7 +61,7 @@
 				display: inline-block;
 				padding: 11px 20px;
 				border-radius: 11px;
-				background: #0f6a73;
+				background: light-dark(#0f6a73, #14727c);
 				color: #fff;
 				font-size: 15px;
 				font-weight: 600;
@@ -45,7 +70,7 @@
 			}
 
 			a:focus-visible {
-				outline: 3px solid #0f6a73;
+				outline: 3px solid light-dark(#0f6a73, #6fc9d1);
 				outline-offset: 2px;
 			}
 		</style>
