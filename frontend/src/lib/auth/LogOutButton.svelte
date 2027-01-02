@@ -80,7 +80,7 @@
 	}
 
 	.iconOnly:hover {
-		background: rgb(23 38 45 / 0.06);
+		background: var(--color-hover);
 	}
 
 	p {

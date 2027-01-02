@@ -169,7 +169,7 @@
 
 	input:focus {
 		border-color: var(--color-accent);
-		outline: 3px solid rgb(15 106 115 / 0.35);
+		outline: var(--focus-ring);
 		outline-offset: 0;
 	}
 
@@ -178,7 +178,7 @@
 	}
 
 	input[aria-invalid]:focus {
-		outline-color: rgb(179 38 30 / 0.3);
+		outline: var(--focus-ring-danger);
 	}
 
 	p {

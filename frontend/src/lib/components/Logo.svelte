@@ -15,6 +15,6 @@
 		display: block;
 		flex: none;
 		border-radius: var(--radius-small);
-		background: rgb(88 104 113 / 0.25);
+		background: var(--color-logo);
 	}
 </style>
