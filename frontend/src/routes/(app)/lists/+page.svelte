@@ -5,12 +5,15 @@
 	import MessageCard from '#lib/components/MessageCard.svelte';
 	// Inlined, so that they also show without a connection.
 	import checkbox from '#lib/assets/checkbox-character.webp?inline';
+	import checkboxDark from '#lib/assets/checkbox-character-dark.svg?inline';
 	import pencil from '#lib/assets/pencil-shrug.svg?inline';
+	import pencilDark from '#lib/assets/pencil-shrug-dark.svg?inline';
 	import DeleteListDialog from '#lib/lists/DeleteListDialog.svelte';
 	import { groupLists, nameError, summary, type List } from '#lib/lists/list.ts';
 	import ListRow from '#lib/lists/ListRow.svelte';
 	import { getLists } from '#lib/lists/lists.svelte.ts';
 	import NameForm from '#lib/lists/NameForm.svelte';
+	import { theme } from '#lib/theme.svelte.ts';
 
 	const lists = getLists();
 
@@ -116,7 +119,7 @@
 		</section>
 	{:else if lists.status === 'failed'}
 		<MessageCard
-			image={pencil}
+			image={theme.pick(pencil, pencilDark)}
 			title="We can’t load your lists"
 			text={lists.unreachable
 				? 'Check your connection, then try again.'
@@ -139,7 +142,7 @@
 			</div>
 		{:else if lists.all.length === 0}
 			<MessageCard
-				image={checkbox}
+				image={theme.pick(checkbox, checkboxDark)}
 				title="No lists yet"
 				text="Start one and add your first few things."
 			>

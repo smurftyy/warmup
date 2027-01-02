@@ -1,19 +1,27 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import ThemeButton from '#lib/components/ThemeButton.svelte';
+	import { theme } from '#lib/theme.svelte.ts';
 	import loginCharacters from '#lib/assets/hero-characters.webp';
+	import loginCharactersDark from '#lib/assets/hero-characters-dark.svg';
 	import signupCharacters from '#lib/assets/sign-up-characters.svg';
+	import signupCharactersDark from '#lib/assets/sign-up-characters-dark.svg';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
 	const hero = $derived(
 		page.route.id === '/(auth)/signup'
-			? { src: signupCharacters, width: 612, height: 362 }
-			: { src: loginCharacters, width: 800, height: 481 }
+			? { src: theme.pick(signupCharacters, signupCharactersDark), width: 612, height: 362 }
+			: theme.pick(
+					{ src: loginCharacters, width: 800, height: 481 },
+					{ src: loginCharactersDark, width: 640, height: 260 }
+				)
 	);
 </script>
 
 <div class="split">
+	<ThemeButton place="corner" />
 	<div class="hero">
 		<img {...hero} alt="" />
 	</div>
@@ -21,6 +29,10 @@
 </div>
 
 <style>
+	.split {
+		position: relative;
+	}
+
 	.hero {
 		display: grid;
 		height: 250px;

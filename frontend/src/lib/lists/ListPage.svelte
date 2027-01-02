@@ -5,9 +5,12 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import MessageCard from '#lib/components/MessageCard.svelte';
 	import checkbox from '#lib/assets/checkbox-pointing.svg';
-	// Inlined, so that it also shows without a connection.
+	import checkboxDark from '#lib/assets/checkbox-pointing-dark.svg';
+	// Inlined, so that they also show without a connection.
 	import pencil from '#lib/assets/pencil-waiting.svg?inline';
+	import pencilDark from '#lib/assets/pencil-waiting-dark.svg?inline';
 	import ErrorState from '#lib/errors/ErrorState.svelte';
+	import { theme } from '#lib/theme.svelte.ts';
 	import ItemRow from './ItemRow.svelte';
 	import { itemError, itemsLeft, type Item } from './list.ts';
 	import { getLists } from './lists.svelte.ts';
@@ -96,7 +99,7 @@
 
 		{#if list.status === 'failed'}
 			<MessageCard
-				image={pencil}
+				image={theme.pick(pencil, pencilDark)}
 				title="We can’t load this list"
 				text={list.unreachable
 					? 'Check your connection, then try again.'
@@ -136,7 +139,7 @@
 		{:else if list.status === 'ready'}
 			{#if list.items.length === 0}
 				<MessageCard
-					image={checkbox}
+					image={theme.pick(checkbox, checkboxDark)}
 					title="Nothing here yet"
 					text="Add the first thing you need to do."
 				/>
