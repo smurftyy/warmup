@@ -92,6 +92,7 @@
 			autocomplete={isLogin ? 'current-password' : 'new-password'}
 			autocapitalize="none"
 			spellcheck={false}
+			hint={isLogin ? undefined : 'Use at least 8 characters.'}
 			error={errors.password}
 			bind:value={password}
 			bind:input={passwordInput}

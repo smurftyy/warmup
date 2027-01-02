@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { pageTitle } from '#lib/brand.ts';
+	import ListPage from '#lib/lists/ListPage.svelte';
+	import type { PageProps } from './$types';
+
+	let { params }: PageProps = $props();
 </script>
 
-<svelte:head>
-	<title>{pageTitle('List')}</title>
-</svelte:head>
-
-<h1>List</h1>
-<p>The items in this list will go here.</p>
+<!-- Going from one list to another keeps this page, so start again for each list. -->
+{#key params.id}
+	<ListPage id={params.id} />
+{/key}
