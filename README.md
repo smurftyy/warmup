@@ -210,6 +210,8 @@ Extras selected in the PRD, in build order: automated tests on every push (CI-1)
 
 _Pending: the host is an open question in the [PRD](docs/PRD.md#open-questions); the deployment is tracked in [#11](../../issues/11)._ Production is deployed from `master`. The frontend and API should be served from the same site so the SameSite=Lax session cookie works; if they are not, the cookie and CORS settings used must be documented here.
 
+- **Backend settings in production:** set `FRONTEND_ORIGIN` to the live URL, and keep `SESSION_COOKIE_SECURE` as `true`.
+- **Behind a proxy or load balancer:** failed logins are limited per IP address, so the API must see visitors' real addresses. Set uvicorn's `FORWARDED_ALLOW_IPS` to the proxy's address. Without it, every visitor appears to share one address, and a few people's mistakes can block login for everyone. Avoid `*` unless the proxy replaces any `X-Forwarded-For` header that visitors send.
 - **Live URL:** _pending_
 
 ### Running locally
@@ -229,8 +231,8 @@ The backend reads `backend/.env`, copied from `backend/.env.example`. Variables 
 | Purpose | Needed by |
 | --- | --- |
 | PostgreSQL connection string: `DATABASE_URL`, required | Backend ([#1](../../issues/1), [#17](../../issues/17)) |
-| Session lifetime and cookie settings | Login ([#3](../../issues/3)) |
-| Allowed frontend origin, for rejecting cross-origin state-changing requests | Login ([#3](../../issues/3)) |
+| Session lifetime and cookie settings: `SESSION_DAYS` (default 30) and `SESSION_COOKIE_SECURE` (default `true`) | Login ([#3](../../issues/3)) |
+| Allowed frontend origin, for rejecting cross-origin state-changing requests: `FRONTEND_ORIGIN` (default `http://localhost:5173`) | Login ([#3](../../issues/3)) |
 | API base URL used by the frontend: `VITE_API_BASE_URL`, optional, defaults to `/api` (see `frontend/.env.example`) | Frontend ([#2](../../issues/2)) |
 | Google OAuth client ID and secret | Google sign-in ([#24](../../issues/24)) |
 | Transactional email service key and sender address | Password reset ([#25](../../issues/25)) |

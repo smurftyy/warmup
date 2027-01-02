@@ -120,12 +120,13 @@ We are building login ourselves in FastAPI, without a managed auth service. The 
 - **Passwords:** hash with Argon2id through a maintained library. Never write our own hashing, and never log passwords.
 - **Sessions:** store them in PostgreSQL with an expiry date, so logout ends the session on the server.
 - **Cross-site requests:** set the cookie to SameSite=Lax and reject state-changing requests from other origins.
-- **Repeated attempts:** limit failed logins per account and per IP address.
+- **Repeated attempts:** limit failed logins per account (10 in 15 minutes) and per IP address (50 in 15 minutes).
+- **Passwords must have 8 to 128 characters.**
 - **Login errors:** show the same message for a wrong password and an unknown account.
 
 ## Database tables
 
-Five tables cover the core app and list sharing. Deleting a list also deletes its items and shares.
+Five tables cover the core app and list sharing, and a sixth limits failed logins. Deleting a list also deletes its items and shares.
 
 ```sql
 CREATE TABLE users (
@@ -166,15 +167,25 @@ created_at timestamptz NOT NULL DEFAULT now(),
 PRIMARY KEY (list_id, user_id)
 );
 
+CREATE TABLE login_attempts (
+id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+email text NOT NULL,
+ip text NOT NULL,
+created_at timestamptz NOT NULL DEFAULT now()
+);
+
 CREATE INDEX ON sessions (user_id);
 CREATE INDEX ON lists (owner_id);
 CREATE INDEX ON items (list_id);
 CREATE INDEX ON list_shares (user_id);
+CREATE INDEX ON login_attempts (email);
+CREATE INDEX ON login_attempts (ip);
 ```
 
 - **Emails:** the API must lowercase an email before saving it or looking it up.
 - **Accounts without a password:** `password_hash` is null for a user who has only signed in with Google ([#24]). Password login must treat these accounts like a wrong password.
 - **Sessions:** the cookie holds a random token, and the database stores only its hash.
+- **Login attempts:** each row is a failed login. Rows older than 15 minutes are deleted at the next login attempt.
 - **Open-item count:** calculate it when lists are read; do not store it.
 - **Item order:** sort by position, then created_at. A new item gets the highest position in its list plus one.
 - **Overdue:** the browser works this out from due_date, because the server does not know the user's time zone.
@@ -233,7 +244,7 @@ Each endpoint returns the object itself, without the outer key. role is owner or
 |--------|--------------------------------------------------------------------------------------------------------------------------------------|
 | 400    | The owner tried to share a list with themselves; a reset token is invalid, expired or already used; or the Google sign-in state check failed |
 | 401    | Not logged in, or wrong email or password                                                                                            |
-| 403    | A collaborator tried an owner-only action                                                                                            |
+| 403    | A collaborator tried an owner-only action, or a request to change data came from another site                                                                                            |
 | 404    | The list or item does not exist or the user has no access; or no account has that email when sharing                                 |
 | 409    | The email is already registered, the list is already shared with that person, or the list's items changed before a reorder was saved |
 | 422    | A field is empty, too long or invalid                                                                                                |
